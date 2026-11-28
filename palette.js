@@ -125,4 +125,15 @@ css+='html{background:var(--htmlbg)}.card{border-color:var(--cborder)}'
 var s=document.createElement("style");s.textContent=css;document.head.appendChild(s);
 var m=document.querySelector('meta[name=theme-color]'),c=getComputedStyle(r).getPropertyValue("--htmlbg").trim();
 if(m&&c)m.setAttribute("content",c);
+/* Page du sermon : grands cadres de saisie, qui s'agrandissent avec le texte */
+if(/sermon/i.test(location.pathname)){
+var sc=document.createElement("style");
+sc.textContent="#f textarea{min-height:7rem;overflow-y:hidden}#f textarea#intro{min-height:14rem}#f textarea[id^=pd]{min-height:14rem}#f textarea[id^=pa]{min-height:9rem}#f textarea#illus,#f textarea#concl{min-height:11rem}";
+document.head.appendChild(sc);
+var grow=function(t){t.style.height="auto";t.style.height=(t.scrollHeight+2)+"px"};
+document.addEventListener("input",function(e){var t=e.target;if(t&&t.tagName==="TEXTAREA"&&t.closest&&t.closest("#f"))grow(t)});
+document.addEventListener("DOMContentLoaded",function(){var f=document.getElementById("f");if(!f)return;
+var all=function(){f.querySelectorAll("textarea").forEach(grow)};
+new MutationObserver(all).observe(f,{childList:true,subtree:true});all()});
+}
 })();

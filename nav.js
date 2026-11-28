@@ -68,6 +68,7 @@ css.textContent+=".ntab[hidden],.nsheet[hidden]{display:none!important}";
 css.textContent+="#splash{background:var(--splash)!important}#splash #nlogo{width:104px;height:104px;border-radius:24px;margin:0 0 1.2rem;box-shadow:0 6px 24px rgba(0,0,0,.45)}";
 css.textContent+=".nsheet .pr{flex-direction:column;align-items:flex-start;justify-content:center;gap:.45rem;min-height:0;padding:.6rem .8rem}.nsheet .pz{display:flex;gap:.5rem}.nsheet .pz button{width:2.4rem;height:2.4rem;border-radius:50%;border:2px solid var(--line);padding:0;cursor:pointer}.nsheet .pz button{color:var(--fg);font-size:1rem}.nsheet .pz button[aria-pressed=true]{border-color:var(--fg);box-shadow:0 0 0 2px var(--gold)}";
 css.textContent+=".nsheet .ns{display:block;font-size:.76rem;font-weight:400;color:var(--mut);margin-top:.1rem}.nupd.adm{top:calc(4.4rem + env(safe-area-inset-top,0px))}";
+css.textContent+=".nsheet{max-height:calc(100vh - 6rem - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px));max-height:calc(100dvh - 6rem - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}";
 document.head.appendChild(css);
 var spl=document.getElementById("splash");
 if(spl&&!document.getElementById("nlogo")){var lg=document.createElement("img");lg.id="nlogo";lg.src="icon-192.png";lg.alt="";lg.width=104;lg.height=104;spl.insertBefore(lg,spl.firstChild)}
