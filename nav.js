@@ -1,7 +1,7 @@
 /* EDSP-Sainte Bible : barre d'onglets en bas (5 entrées) + menu « Plus » */
 (function(){
-var FR={lire:"Lire",contenu:"Contenu",cours:"Cours",sermon:"Sermon",plus:"Plus",notes:"Mes notes et surlignages",taille:"Taille du texte",theme:"Changer le thème",lang:"English",out:"Se déconnecter",news:"Nouveautés",admin:"Espace super admin",close:"Fermer",priere:"Sujets de prière",plan:"Plans de lecture",ver:"Version",upd:"Une nouvelle version est disponible.",refresh:"Actualiser",jes:"Paroles de Jésus",j_rouge:"Rouge foncé",j_bordeaux:"Bordeaux",j_bleu:"Bleu nuit",j_off:"Désactivé",pal:"Couleurs",p_logo:"Logo",p_ocean:"Océan",p_aurore:"Aurore",p_foret:"Forêt",p_classic:"Classique"};
-var EN={lire:"Read",contenu:"Contents",cours:"Course",sermon:"Sermon",plus:"More",notes:"My notes and highlights",taille:"Text size",theme:"Switch theme",lang:"Français",out:"Log out",news:"What’s new",admin:"Super admin area",close:"Close",priere:"Prayer requests",plan:"Reading plans",ver:"Version",upd:"A new version is available.",refresh:"Refresh",jes:"Words of Jesus",j_rouge:"Dark red",j_bordeaux:"Burgundy",j_bleu:"Navy",j_off:"Off",pal:"Colours",p_logo:"Logo",p_ocean:"Ocean",p_aurore:"Dawn",p_foret:"Forest",p_classic:"Classic"};
+var FR={lire:"Lire",contenu:"Contenu",cours:"Cours",sermon:"Sermon",plus:"Plus",notes:"Mes notes et surlignages",taille:"Taille du texte",theme:"Changer le thème",lang:"English",out:"Se déconnecter",news:"Nouveautés",admin:"Espace super admin",close:"Fermer",priere:"Sujets de prière",plan:"Plans de lecture",contact:"Contacter l’équipe",msgs:"Messages reçus",ver:"Version",upd:"Une nouvelle version est disponible.",refresh:"Actualiser",jes:"Paroles de Jésus",j_rouge:"Rouge foncé",j_bordeaux:"Bordeaux",j_bleu:"Bleu nuit",j_off:"Désactivé",pal:"Couleurs",p_logo:"Logo",p_ocean:"Océan",p_aurore:"Aurore",p_foret:"Forêt",p_classic:"Classique"};
+var EN={lire:"Read",contenu:"Contents",cours:"Course",sermon:"Sermon",plus:"More",notes:"My notes and highlights",taille:"Text size",theme:"Switch theme",lang:"Français",out:"Log out",news:"What’s new",admin:"Super admin area",close:"Close",priere:"Prayer requests",plan:"Reading plans",contact:"Contact the team",msgs:"Messages received",ver:"Version",upd:"A new version is available.",refresh:"Refresh",jes:"Words of Jesus",j_rouge:"Dark red",j_bordeaux:"Burgundy",j_bleu:"Navy",j_off:"Off",pal:"Colours",p_logo:"Logo",p_ocean:"Ocean",p_aurore:"Dawn",p_foret:"Forest",p_classic:"Classic"};
 function svg(p){return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
 var IC={
 lire:'<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/>',
@@ -67,6 +67,7 @@ css.textContent+=
 css.textContent+=".ntab[hidden],.nsheet[hidden]{display:none!important}";
 css.textContent+="#splash{background:var(--splash)!important}#splash #nlogo{width:104px;height:104px;border-radius:24px;margin:0 0 1.2rem;box-shadow:0 6px 24px rgba(0,0,0,.45)}";
 css.textContent+=".nsheet .pr{flex-direction:column;align-items:flex-start;justify-content:center;gap:.45rem;min-height:0;padding:.6rem .8rem}.nsheet .pz{display:flex;gap:.5rem}.nsheet .pz button{width:2.4rem;height:2.4rem;border-radius:50%;border:2px solid var(--line);padding:0;cursor:pointer}.nsheet .pz button{color:var(--fg);font-size:1rem}.nsheet .pz button[aria-pressed=true]{border-color:var(--fg);box-shadow:0 0 0 2px var(--gold)}";
+css.textContent+=".nsheet .ns{display:block;font-size:.76rem;font-weight:400;color:var(--mut);margin-top:.1rem}.nupd.adm{top:calc(4.4rem + env(safe-area-inset-top,0px))}";
 document.head.appendChild(css);
 var spl=document.getElementById("splash");
 if(spl&&!document.getElementById("nlogo")){var lg=document.createElement("img");lg.id="nlogo";lg.src="icon-192.png";lg.alt="";lg.width=104;lg.height=104;spl.insertBefore(lg,spl.firstChild)}
@@ -79,7 +80,7 @@ var sig="";
 function build(){
 var L=T(),k=["lire","contenu","cours","sermon","plus"];
 nav.innerHTML=k.map(function(x){return '<button type="button" data-t="'+x+'"'+(x==="plus"?' aria-haspopup="true" aria-expanded="false"':'')+'>'+svg(IC[x])+'<span>'+L[x]+'</span></button>'}).join("");
-sheet.innerHTML='<div id="nx"></div><button type="button" class="r" data-a="plan">'+L.plan+'</button><button type="button" class="r" data-a="priere">'+L.priere+'</button><button type="button" class="r" data-a="notes">'+L.notes+'</button><div class="r"><span>'+L.taille+'</span><span class="z"><button type="button" data-a="sm" aria-label="A−">A−</button><button type="button" data-a="bg" aria-label="A+">A+</button></span></div><button type="button" class="r" data-a="th">'+L.theme+'</button>'+palRow(L)+jesRow(L)+'<button type="button" class="r" data-a="lg">'+L.lang+'</button><hr><button type="button" class="r" data-a="out">'+L.out+'</button><div class="vf" id="nv"></div>';
+sheet.innerHTML='<div id="nx"></div><button type="button" class="r" data-a="plan">'+L.plan+'</button><button type="button" class="r" data-a="priere">'+L.priere+'</button><button type="button" class="r" data-a="contact">'+L.contact+'</button><button type="button" class="r" data-a="notes">'+L.notes+'</button><div class="r"><span>'+L.taille+'</span><span class="z"><button type="button" data-a="sm" aria-label="A−">A−</button><button type="button" data-a="bg" aria-label="A+">A+</button></span></div><button type="button" class="r" data-a="th">'+L.theme+'</button>'+palRow(L)+jesRow(L)+'<button type="button" class="r" data-a="lg">'+L.lang+'</button><hr><button type="button" class="r" data-a="out">'+L.out+'</button><div class="vf" id="nv"></div>';
 fillExtras();
 }
 function active(){return $("#tcb")?1:$("#crb")?2:$("#nvb")?4:0}
@@ -103,9 +104,11 @@ if(a==="sm"||a==="bg"){click("#"+a);return}
 closeSheet();
 if(a==="notes"){if(!$("#nvb"))click("#nt")}
 else if(a==="news")showNews();
-else if(a==="admin")location.href="admin.html";
+else if(a==="admin"){markSeen();location.href="admin.html"}
 else if(a==="priere")location.href="priere.html";
 else if(a==="plan")location.href="plan.html";
+else if(a==="contact")location.href="contact.html";
+else if(a==="amsg")location.href="admin-messages.html";
 else if(a==="th")click("#th");
 else if(a==="lg")click("#lg");
 else if(a==="out"){try{sb.auth.signOut()}catch(x){}}});
@@ -122,11 +125,11 @@ function fillExtras(){
 var box=sheet.querySelector("#nx");if(!box)return;
 var L=T(),n=unread(),h="";
 if(EX.ann.length)h+='<button type="button" class="r" data-a="news">'+L.news+(n?'<span class="nb">'+n+'</span>':'')+'</button>';
-if(EX.admin)h+='<button type="button" class="r" data-a="admin">'+L.admin+'</button>';
+if(EX.admin){var an=(EX.nu||0)+(EX.pray||0);h+='<button type="button" class="r" data-a="admin"><span>'+L.admin+(an?'<small class="ns">'+esc2(adminLine(true))+'</small>':'')+'</span>'+(an?'<span class="nb">'+an+'</span>':'')+'</button><button type="button" class="r" data-a="amsg"><span>'+L.msgs+'</span>'+(EX.msg?'<span class="nb">'+EX.msg+'</span>':'')+'</button>'}
 if(h)h+='<hr>';
 box.innerHTML=h;
 var vf=sheet.querySelector("#nv");if(vf)vf.textContent=EX.ver?L.ver+" "+EX.ver.version+" · "+new Date(EX.ver.updated_at).toLocaleDateString(document.documentElement.lang==="en"?"en-GB":"fr-FR",{day:"numeric",month:"short",year:"numeric"}):"";
-var pb=nav.querySelector("[data-t=plus]");if(pb)pb.classList.toggle("unread",n>0);
+var pb=nav.querySelector("[data-t=plus]");if(pb)pb.classList.toggle("unread",n>0||(EX.admin&&admTotal()>0));
 }
 function showNews(){
 if($(".nmodal"))return;
@@ -157,7 +160,7 @@ if(exKey===ses.user.id)return;exKey=ses.user.id;
 Promise.all([sb.rpc("est_admin"),sb.from("annonces").select("id,titre,contenu,created_at").eq("publie",true).order("created_at",{ascending:false}).limit(20),sb.from("contenus").select("cle,donnees"),sb.from("app_info").select("version,updated_at").eq("id",1).limit(1)]).then(function(a){
 EX.admin=!!(a[0]&&a[0].data===true);EX.ann=(a[1]&&a[1].data)||[];EX.ver=(a[3]&&a[3].data&&a[3].data[0])||null;
 var changed=false;if(!applied){applied=true;changed=applyContent((a[2]&&a[2].data)||[])}
-fillExtras();
+fillExtras();adminCounts();
 if(changed&&typeof render==="function"){try{render()}catch(e){}}
 if(unread()>0&&!autoShown){autoShown=true;setTimeout(showNews,600)}
 }).catch(function(){})
@@ -165,6 +168,30 @@ if(unread()>0&&!autoShown){autoShown=true;setTimeout(showNews,600)}
 }
 if(typeof sb!=="undefined"&&sb&&sb.auth&&sb.auth.onAuthStateChange)sb.auth.onAuthStateChange(function(){setTimeout(initExtras,50)});
 setTimeout(initExtras,300);
+function admTotal(){return (EX.nu||0)+(EX.pray||0)+(EX.msg||0)}
+function markSeen(){try{if(EX.tot!=null)localStorage.setItem("edsp_adm_seen",String(EX.tot))}catch(e){}}
+function adminLine(noMsg){var en=document.documentElement.lang==="en",p=[];
+if(EX.nu)p.push(EX.nu+(en?(EX.nu>1?" new sign-ups":" new sign-up"):(EX.nu>1?" nouveaux inscrits":" nouvel inscrit")));
+if(EX.pray)p.push(EX.pray+(en?(EX.pray>1?" prayer requests to review":" prayer request to review"):(EX.pray>1?" sujets de prière à traiter":" sujet de prière à traiter")));
+if(!noMsg&&EX.msg)p.push(EX.msg+(en?(EX.msg>1?" new messages":" new message"):(EX.msg>1?" nouveaux messages":" nouveau message")));
+return p.join(" · ")}
+function adminToast(){var an=admTotal();if(!EX.admin||!an||$(".nupd.adm"))return;
+var sig=EX.nu+"|"+EX.pray+"|"+EX.msg;try{if(sessionStorage.getItem("edsp_adm_toast")===sig)return;sessionStorage.setItem("edsp_adm_toast",sig)}catch(e){}
+var L=T(),en=document.documentElement.lang==="en",d=document.createElement("div");d.className="nupd adm";d.setAttribute("role","status");
+d.innerHTML='<span>'+esc2(adminLine())+'</span><button type="button" class="go">'+(en?"Open":"Ouvrir")+'</button><button type="button" class="x" aria-label="'+L.close+'">✕</button>';
+d.querySelector(".go").onclick=function(){markSeen();location.href="admin.html"};
+d.querySelector(".x").onclick=function(){d.remove()};
+document.body.appendChild(d)}
+function adminCounts(){if(!EX.admin||typeof sb==="undefined"||!sb)return;
+Promise.all([sb.rpc("admin_stats"),sb.rpc("admin_prieres",{p_statut:"recu",p_limit:1,p_offset:0}),sb.rpc("admin_messages",{p_statut:"nouveau",p_limit:1,p_offset:0})]).then(function(r){
+var st=r[0]&&r[0].data,pr=r[1]&&r[1].data,ms=r[2]&&r[2].data;
+EX.msg=ms&&ms.length?+ms[0].total:0;
+EX.tot=st&&typeof st.total==="number"?st.total:null;
+EX.pray=pr&&pr.length?+pr[0].total:0;
+var seen=null;try{var s=localStorage.getItem("edsp_adm_seen");seen=s===null?null:+s}catch(e){}
+if(EX.tot!==null&&seen===null){try{localStorage.setItem("edsp_adm_seen",String(EX.tot))}catch(e){}seen=EX.tot}
+EX.nu=EX.tot!==null&&seen!==null?Math.max(0,EX.tot-seen):0;
+fillExtras();adminToast()}).catch(function(){})}
 function showUpdate(v){
 if($(".nupd"))return;
 var L=T(),d=document.createElement("div");d.className="nupd";d.setAttribute("role","status");
@@ -180,8 +207,8 @@ var v=r&&r.data&&r.data[0];if(!v||!EX.ver)return;
 if(v.version!==EX.ver.version){EX.ver=v;fillExtras();showUpdate(v.version)}
 }).catch(function(){})
 }
-document.addEventListener("visibilitychange",function(){if(!document.hidden)checkVersion()});
-setInterval(checkVersion,600000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden){checkVersion();adminCounts()}});
+setInterval(function(){checkVersion();adminCounts()},600000);
 
 
 sync();

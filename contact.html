@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contacter l’équipe · EDSP-Sainte Bible</title>
+<meta name="theme-color" content="#5B21B6">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--page:linear-gradient(160deg,#2A190F 0%,#1E2A18 55%,#0F2A1C 100%);--fg:#E6DDBF;--mut:#BDB394;--gold:#D6B75C;--line:rgba(214,183,92,.38);--ink:#1E1A10;--cm:#2A2514;--cl:#2E1E02;--btn:#26331F;--on:#E6DDBF;--ok:#1F4D2B;--err:#7A1A10;--cardbg:linear-gradient(145deg,#B4AA79,#9D9461);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{background:#1E2A18}html,body{margin:0}
+body{background:var(--page);background-attachment:fixed;color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:40rem;margin:0 auto;padding:1rem .8rem 3rem}
+h1{font:600 1.7rem/1.2 Newsreader,Georgia,serif;margin:.2rem 0 .3rem}
+h2{font:600 1.15rem Newsreader,Georgia,serif;color:var(--cl);margin:0 0 .6rem}
+a.back{display:inline-block;color:var(--gold);padding:.4rem 0}
+p.sub{color:var(--mut);margin:0 0 .9rem}
+.card{background:var(--cardbg);border:1.5px solid #D6B75C;border-radius:14px;padding:1rem;margin:0 0 1rem;color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+label{display:block;font-weight:600;margin:.8rem 0 .25rem}label:first-of-type{margin-top:0}
+.hint{font-weight:400;color:var(--cm);font-size:.86rem}
+select,textarea{width:100%;font:inherit;color:var(--ink);background:#C4BC8C;border:1px solid rgba(30,26,16,.28);border-radius:6px;padding:.6rem .7rem;min-height:2.75rem}
+textarea{min-height:9rem;resize:vertical;line-height:1.45}
+.cnt{text-align:right;font-size:.82rem;color:var(--cm);margin-top:.2rem}
+button{font:inherit;cursor:pointer;min-height:2.75rem;padding:0 1.1rem;border-radius:6px;border:1px solid rgba(30,26,16,.3);background:#C4BC8C;color:var(--ink)}
+button.p{background:var(--btn);color:var(--on);border:0;font-weight:600;width:100%;margin-top:1rem}
+button.d{background:var(--err);color:#fff;border:0}
+.st{min-height:1.3rem;font-size:.95rem;margin:.6rem 0 0;color:var(--ok)}.st.e{color:var(--err)}
+.pn{color:var(--cm);font-size:.9rem;margin:.3rem 0}
+.it{border-bottom:1px solid rgba(30,26,16,.25);padding:.75rem 0}.it:last-child{border-bottom:0}
+.it p{margin:.3rem 0;white-space:pre-wrap;word-break:break-word;font-family:Newsreader,Georgia,serif;font-size:1.05rem;line-height:1.5}
+.um{font-size:.86rem;color:var(--cm);word-break:break-word}
+.bd{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:.05rem .55rem;margin-left:.3rem;background:var(--cl);color:#fff}
+.bd.g{background:var(--ok)}.bd.o{background:#8A5A12}.bd.r{background:var(--err)}
+.bar{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.4rem}.bar button,.bar a.bt{min-height:2.4rem}
+a.bt{display:inline-flex;align-items:center;padding:0 1rem;border-radius:6px;border:1px solid rgba(30,26,16,.3);background:#C4BC8C;color:var(--ink);text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+</style>
+<script src="palette.js"></script>
+</head>
+<body>
+<main>
+<a class="back" id="bk" href="index.html"></a>
+<h1 id="h1"></h1>
+<p class="sub" id="sub"></p>
+<div id="msg" class="card" hidden></div>
+<div id="app" hidden></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* Même adresse et même clé publique (anon) que index.html. Chacun ne voit que ses propres messages (protégé par la base de données). */
+const SB_URL="https://wkgbhmrfhvcljtvbocxu.supabase.co", SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndrZ2JobXJmaHZjbGp0dmJvY3h1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMyMjUxMDYsImV4cCI6MjEwODgwMTEwNn0.vOMkUz5xHmfgO3ymDLZqSwYr7XIBDBetNUNSRp5exOs";
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let LANG=(navigator.language||"fr").slice(0,2)==="en"?"en":"fr";
+try{const p=JSON.parse(localStorage.getItem("edsp_prefs")||"{}");if(p.lang==="en"||p.lang==="fr")LANG=p.lang}catch(e){}
+document.documentElement.lang=LANG;
+const TX={
+fr:{title:"Contacter l’équipe",back:"← Retour à la Bible",sub:"Une question, une idée, un problème ? Écrivez-nous.",
+write:"Écrire à l’équipe",note:"Votre pseudo et votre adresse e-mail sont transmis à l’administrateur, pour qu’il puisse vous répondre si nécessaire. Évitez d’y mettre un mot de passe ou des informations bancaires.",
+kind:"Votre demande concerne",k_message:"Un message ou une question",k_signalement:"Un problème à signaler (erreur, texte incorrect, bug)",
+txt:"Votre message",hint_m:"Écrivez librement.",hint_s:"Dites-nous ce que vous avez vu, sur quelle page, et sur quel appareil (téléphone ou ordinateur).",
+send:"Envoyer",mine:"Mes messages",load:"Chargement…",nolist:"Liste indisponible pour le moment.",none:"Vous n’avez encore envoyé aucun message.",
+needtxt:"Écrivez votre message.",limit:"Vous avez atteint la limite de 5 messages par jour. Réessayez demain.",fail:"L’envoi a échoué. Réessayez dans un instant.",thanks:"Merci, votre message a bien été envoyé.",
+need:"Connexion nécessaire",needb:"Connectez-vous d’abord dans l’application, puis revenez ici.",needl:"Aller à la connexion",
+st:{nouveau:"Envoyé",lu:"Lu",traite:"Traité"},kinds:{message:"Message",signalement:"Signalement"},loc:"fr-FR"},
+en:{title:"Contact the team",back:"← Back to the Bible",sub:"A question, an idea, a problem? Write to us.",
+write:"Write to the team",note:"Your username and email address are shared with the administrator, so they can reply if needed. Please do not include passwords or banking details.",
+kind:"Your message is about",k_message:"A message or a question",k_signalement:"A problem to report (error, incorrect text, bug)",
+txt:"Your message",hint_m:"Write freely.",hint_s:"Tell us what you saw, on which page, and on which device (phone or computer).",
+send:"Send",mine:"My messages",load:"Loading…",nolist:"List unavailable for the moment.",none:"You have not sent any message yet.",
+needtxt:"Write your message.",limit:"You have reached the limit of 5 messages per day. Please try again tomorrow.",fail:"Sending failed. Please try again in a moment.",thanks:"Thank you, your message has been sent.",
+need:"Login required",needb:"Please log in to the app first, then come back here.",needl:"Go to login",
+st:{nouveau:"Sent",lu:"Read",traite:"Handled"},kinds:{message:"Message",signalement:"Report"},loc:"en-GB"}
+};
+const t=k=>TX[LANG][k];
+const SC={nouveau:"",lu:"o",traite:"g"};
+const dt=d=>new Date(d).toLocaleDateString(t("loc"),{day:"numeric",month:"long",year:"numeric"});
+let tmr;
+function status(m,e){const x=$("#st");if(!x)return;x.textContent=m;x.className="st"+(e?" e":"");clearTimeout(tmr);if(!e)tmr=setTimeout(()=>{x.textContent=""},4000)}
+function texts(){document.title=t("title")+" · EDSP-Sainte Bible";$("#bk").textContent=t("back");$("#h1").textContent=t("title");$("#sub").textContent=t("sub")}
+function hint(){const k=$("#kind").value;$("#hint").textContent=k==="signalement"?t("hint_s"):t("hint_m")}
+function form(){
+$("#app").innerHTML=`<div class="card"><h2>${esc(t("write"))}</h2><p class="pn">${esc(t("note"))}</p>
+<label for="kind">${esc(t("kind"))}</label>
+<select id="kind"><option value="message">${esc(t("k_message"))}</option><option value="signalement">${esc(t("k_signalement"))}</option></select>
+<label for="txt" style="margin-top:.8rem">${esc(t("txt"))} <span class="hint" id="hint"></span></label>
+<textarea id="txt" maxlength="2000"></textarea><div class="cnt"><span id="n">0</span> / 2000</div>
+<button class="p" id="send" type="button">${esc(t("send"))}</button>
+<div class="st" id="st" role="status"></div></div>
+<div class="card"><h2>${esc(t("mine"))}</h2><div id="list"><p class="pn">${esc(t("load"))}</p></div></div>`;
+hint();
+$("#kind").addEventListener("change",hint);
+$("#txt").addEventListener("input",e=>{$("#n").textContent=e.target.value.length});
+$("#send").onclick=send}
+async function load(){const l=$("#list");
+const {data,error}=await sb.from("messages_admin").select("id,type,texte,statut,created_at").order("created_at",{ascending:false});
+if(error){l.innerHTML='<p class="pn">'+esc(t("nolist"))+'</p>';return}
+l.innerHTML=(data||[]).map(s=>`<div class="it"><b>${esc(t("kinds")[s.type]||s.type)}</b><span class="bd ${SC[s.statut]||""}">${esc(t("st")[s.statut]||s.statut)}</span><div class="um">${dt(s.created_at)}</div><p>${esc(s.texte)}</p></div>`).join("")||'<p class="pn">'+esc(t("none"))+'</p>'}
+async function send(){const tx=$("#txt").value.trim();
+if(tx.length<3){status(t("needtxt"),1);return}
+const b=$("#send");b.disabled=true;
+const {error}=await sb.from("messages_admin").insert({type:$("#kind").value,texte:tx});
+b.disabled=false;
+if(error){status(/Limite/.test(error.message||"")?t("limit"):t("fail"),1);return}
+$("#txt").value="";$("#n").textContent="0";status(t("thanks"));load()}
+function say(h){const m=$("#msg");m.innerHTML=h;m.hidden=false}
+(async()=>{texts();
+const {data:{session}}=await sb.auth.getSession();
+if(!session){say('<h2>'+esc(t("need"))+'</h2><p class="pn">'+esc(t("needb"))+'</p><a class="back" style="color:var(--cl)" href="index.html">'+esc(t("needl"))+'</a>');return}
+form();$("#app").hidden=false;load()})();
+</script>
+</body>
+</html>
