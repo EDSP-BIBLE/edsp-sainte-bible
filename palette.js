@@ -136,4 +136,33 @@ document.addEventListener("DOMContentLoaded",function(){var f=document.getElemen
 var all=function(){f.querySelectorAll("textarea").forEach(grow)};
 new MutationObserver(all).observe(f,{childList:true,subtree:true});all()});
 }
+/* Page du sermon : copier et partager le passage et les passages liés */
+if(/sermon/i.test(location.pathname)){(function(){
+var st=document.createElement("style");
+st.textContent=".rac{margin:.2rem 0 .3rem}.rac button,.bulk button{min-height:2.2rem;padding:0 .7rem;margin:0 .4rem .2rem 0;border-radius:6px;border:1px solid rgba(30,26,16,.3);background:var(--card,#C4BC8C);color:var(--ink);font:inherit;font-size:.88rem;cursor:pointer}.bulk{margin:.5rem 0 .3rem}#cpToast{position:fixed;left:50%;bottom:5.2rem;transform:translateX(-50%);background:var(--btn);color:var(--on);padding:.55rem 1rem;border-radius:999px;font:600 .9rem system-ui,sans-serif;z-index:30;box-shadow:0 4px 18px rgba(0,0,0,.5);max-width:90vw;text-align:center}";
+document.head.appendChild(st);
+function toast(m){var t=document.getElementById("cpToast");if(!t){t=document.createElement("div");t.id="cpToast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){t.hidden=true},2400)}
+function old(x){var a=document.createElement("textarea");a.value=x;a.setAttribute("readonly","");a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();return ok}
+function copy(x){if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(x).then(function(){return true},function(){return old(x)})}return Promise.resolve(old(x))}
+function share(x){if(navigator.share){return navigator.share({text:x}).then(function(){return "ok"},function(e){return e&&e.name==="AbortError"?"cancel":"fail"})}return copy(x).then(function(ok){return ok?"copied":"fail"})}
+function ver(){var s=document.getElementById("pv");return s&&s.value?" ("+s.value+")":""}
+function clean(el){var c=el.cloneNode(true);[].forEach.call(c.querySelectorAll(".vn,.rac,.bulk,.rr"),function(n){n.remove()});return c.textContent.replace(/\s+/g," ").trim()}
+function refOf(ri){var g=ri.closest(".rg"),b=g&&g.querySelector("b"),r=ri.querySelector(".rr");return (b?b.textContent+" ":"")+(r?r.textContent:"")}
+function itemText(ri){return refOf(ri)+ver()+"\n« "+clean(ri)+" »"}
+function allText(sel){return [].map.call(document.querySelectorAll(sel),itemText).join("\n\n")}
+function passText(){var box=document.querySelector("#ptx .ptx");if(!box)return "";var t=box.querySelector(".pth b"),ps=[].slice.call(box.querySelectorAll(".pvs p")),hi=ps.filter(function(p){return p.classList.contains("hi")});if(hi.length)ps=hi;return (t?t.textContent:"")+ver()+"\n« "+ps.map(clean).join(" ")+" »"}
+function bulk(html){var d=document.createElement("div");d.className="bulk";d.innerHTML=html;return d}
+function decorate(){
+[].forEach.call(document.querySelectorAll("#f .ri:not([data-d])"),function(ri){ri.setAttribute("data-d","1");var d=document.createElement("div");d.className="rac";d.innerHTML='<button type="button" data-act="cp">Copier</button><button type="button" data-act="sh">Partager</button>';ri.appendChild(d)});
+var pb=document.querySelector("#ptx .ptx");if(pb&&!pb.querySelector(".bulk"))pb.appendChild(bulk('<button type="button" data-act="pcp">Copier le passage</button><button type="button" data-act="psh">Partager le passage</button>'));
+var rel=document.querySelector("#rel .rel");if(rel&&rel.querySelector(".ri")&&!rel.querySelector(".bulk")){var p=rel.querySelector(".pn"),b=bulk('<button type="button" data-act="rcp">Copier tous les passages liés</button><button type="button" data-act="rsh">Partager tous les passages liés</button>');if(p&&p.parentNode)p.parentNode.insertBefore(b,p.nextSibling);else rel.appendChild(b)}
+var dr=document.getElementById("dres");if(dr&&dr.querySelector(".ri")&&!dr.querySelector(".bulk")){var q=dr.querySelector(".pn"),c=bulk('<button type="button" data-act="dcp">Copier tous ces versets</button><button type="button" data-act="dsh">Partager tous ces versets</button>');if(q&&q.parentNode)q.parentNode.insertBefore(c,q.nextSibling);else dr.insertBefore(c,dr.firstChild)}}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-act]");if(!b)return;
+var k=b.getAttribute("data-act"),ri=b.closest(".ri"),x="";
+if(ri&&(k==="cp"||k==="sh"))x=itemText(ri);else if(k==="pcp"||k==="psh")x=passText();else if(k==="rcp"||k==="rsh")x=allText("#rel .ri");else if(k==="dcp"||k==="dsh")x=allText("#dres .ri");
+if(!x)return;
+if(/cp$/.test(k))copy(x).then(function(ok){toast(ok?"Copié.":"Copie impossible : sélectionnez le texte à la main.")});
+else share(x).then(function(r){if(r==="copied")toast("Copié (le partage n’est pas disponible ici).");else if(r==="fail")toast("Le partage a échoué.")})});
+document.addEventListener("DOMContentLoaded",function(){var f=document.getElementById("f");if(!f)return;var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(decorate,60)}).observe(f,{childList:true,subtree:true});decorate()});
+})()}
 })();
