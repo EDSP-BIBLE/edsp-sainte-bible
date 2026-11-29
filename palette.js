@@ -165,4 +165,16 @@ if(/cp$/.test(k))copy(x).then(function(ok){toast(ok?"Copié.":"Copie impossible 
 else share(x).then(function(r){if(r==="copied")toast("Copié (le partage n’est pas disponible ici).");else if(r==="fail")toast("Le partage a échoué.")})});
 document.addEventListener("DOMContentLoaded",function(){var f=document.getElementById("f");if(!f)return;var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(decorate,60)}).observe(f,{childList:true,subtree:true});decorate()});
 })()}
+/* Retour : revient à l'endroit d'où l'on vient (Plus, Contenu, Cours, notes) */
+(function(){var from=null;try{from=sessionStorage.getItem("edsp_from")}catch(e){}
+if(!from||from==="lire")return;
+var k=from.split(".")[0],FR={plus:"Plus",contenu:"au Contenu",cours:"au Cours",notes:"à mes notes"},EN={plus:"More",contenu:"Contents",cours:"Course",notes:"my notes"};
+if(!FR[k])return;
+var href=k==="plus"?"index.html#plus":"index.html#back="+from;
+function fix(){var en=document.documentElement.lang==="en",txt=en?"← Back to "+EN[k]:"← Retour "+(k==="plus"?"à ":"")+FR[k];
+[].forEach.call(document.querySelectorAll("a.back"),function(a){var h=a.getAttribute("href");
+if(/^index\.html(#(plus|back=.*))?$/.test(h||"")&&/^←/.test(a.textContent)){if(h!==href)a.setAttribute("href",href);if(a.textContent!==txt)a.textContent=txt}})}
+document.addEventListener("DOMContentLoaded",function(){fix();new MutationObserver(fix).observe(document.body,{childList:true,subtree:true,characterData:true})});
+})();
+
 })();
