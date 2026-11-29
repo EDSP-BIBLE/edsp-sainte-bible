@@ -1,7 +1,7 @@
 /* EDSP-Sainte Bible : barre d'onglets en bas (5 entrées) + menu « Plus » */
 (function(){
-var FR={lire:"Lire",contenu:"Contenu",cours:"Cours",sermon:"Sermon",plus:"Plus",notes:"Mes notes et surlignages",taille:"Taille du texte",theme:"Changer le thème",lang:"English",out:"Se déconnecter",news:"Nouveautés",admin:"Espace super admin",close:"Fermer",priere:"Sujets de prière",plan:"Plans de lecture",contact:"Contacter l’équipe",msgs:"Messages reçus",ver:"Version",upd:"Une nouvelle version est disponible.",refresh:"Actualiser",jes:"Paroles de Jésus",j_rouge:"Rouge foncé",j_bordeaux:"Bordeaux",j_bleu:"Bleu nuit",j_off:"Désactivé",pal:"Couleurs",p_logo:"Logo",p_ocean:"Océan",p_aurore:"Aurore",p_foret:"Forêt",p_classic:"Classique"};
-var EN={lire:"Read",contenu:"Contents",cours:"Course",sermon:"Sermon",plus:"More",notes:"My notes and highlights",taille:"Text size",theme:"Switch theme",lang:"Français",out:"Log out",news:"What’s new",admin:"Super admin area",close:"Close",priere:"Prayer requests",plan:"Reading plans",contact:"Contact the team",msgs:"Messages received",ver:"Version",upd:"A new version is available.",refresh:"Refresh",jes:"Words of Jesus",j_rouge:"Dark red",j_bordeaux:"Burgundy",j_bleu:"Navy",j_off:"Off",pal:"Colours",p_logo:"Logo",p_ocean:"Ocean",p_aurore:"Dawn",p_foret:"Forest",p_classic:"Classic"};
+var FR={lire:"Lire",contenu:"Contenu",cours:"Cours",sermon:"Sermon",plus:"Plus",notes:"Mes notes et surlignages",taille:"Taille du texte",theme:"Changer le thème",lang:"English",out:"Se déconnecter",news:"Nouveautés",admin:"Espace super admin",close:"Fermer",priere:"Sujets de prière",plan:"Plans de lecture",dict:"Dictionnaire biblique",gloss:"Glossaire (modifier)",contact:"Contacter l’équipe",msgs:"Messages reçus",ver:"Version",upd:"Une nouvelle version est disponible.",refresh:"Actualiser",jes:"Paroles de Jésus",j_rouge:"Rouge foncé",j_bordeaux:"Bordeaux",j_bleu:"Bleu nuit",j_off:"Désactivé",pal:"Couleurs",p_logo:"Logo",p_ocean:"Océan",p_aurore:"Aurore",p_foret:"Forêt",p_classic:"Classique"};
+var EN={lire:"Read",contenu:"Contents",cours:"Course",sermon:"Sermon",plus:"More",notes:"My notes and highlights",taille:"Text size",theme:"Switch theme",lang:"Français",out:"Log out",news:"What’s new",admin:"Super admin area",close:"Close",priere:"Prayer requests",plan:"Reading plans",dict:"Bible dictionary",gloss:"Dictionary editor",contact:"Contact the team",msgs:"Messages received",ver:"Version",upd:"A new version is available.",refresh:"Refresh",jes:"Words of Jesus",j_rouge:"Dark red",j_bordeaux:"Burgundy",j_bleu:"Navy",j_off:"Off",pal:"Colours",p_logo:"Logo",p_ocean:"Ocean",p_aurore:"Dawn",p_foret:"Forest",p_classic:"Classic"};
 function svg(p){return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
 var IC={
 lire:'<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/>',
@@ -81,7 +81,7 @@ var sig="";
 function build(){
 var L=T(),k=["lire","contenu","cours","sermon","plus"];
 nav.innerHTML=k.map(function(x){return '<button type="button" data-t="'+x+'"'+(x==="plus"?' aria-haspopup="true" aria-expanded="false"':'')+'>'+svg(IC[x])+'<span>'+L[x]+'</span></button>'}).join("");
-sheet.innerHTML='<div id="nx"></div><button type="button" class="r" data-a="plan">'+L.plan+'</button><button type="button" class="r" data-a="priere">'+L.priere+'</button><button type="button" class="r" data-a="contact">'+L.contact+'</button><button type="button" class="r" data-a="notes">'+L.notes+'</button><div class="r"><span>'+L.taille+'</span><span class="z"><button type="button" data-a="sm" aria-label="A−">A−</button><button type="button" data-a="bg" aria-label="A+">A+</button></span></div><button type="button" class="r" data-a="th">'+L.theme+'</button>'+palRow(L)+jesRow(L)+'<button type="button" class="r" data-a="lg">'+L.lang+'</button><hr><button type="button" class="r" data-a="out">'+L.out+'</button><div class="vf" id="nv"></div>';
+sheet.innerHTML='<div id="nx"></div><button type="button" class="r" data-a="plan">'+L.plan+'</button><button type="button" class="r" data-a="dict">'+L.dict+'</button><button type="button" class="r" data-a="priere">'+L.priere+'</button><button type="button" class="r" data-a="contact">'+L.contact+'</button><button type="button" class="r" data-a="notes">'+L.notes+'</button><div class="r"><span>'+L.taille+'</span><span class="z"><button type="button" data-a="sm" aria-label="A−">A−</button><button type="button" data-a="bg" aria-label="A+">A+</button></span></div><button type="button" class="r" data-a="th">'+L.theme+'</button>'+palRow(L)+jesRow(L)+'<button type="button" class="r" data-a="lg">'+L.lang+'</button><hr><button type="button" class="r" data-a="out">'+L.out+'</button><div class="vf" id="nv"></div>';
 fillExtras();
 }
 function active(){return $("#tcb")?1:$("#crb")?2:$("#nvb")?4:0}
@@ -108,6 +108,8 @@ else if(a==="news")showNews();
 else if(a==="admin"){markSeen();location.href="admin.html"}
 else if(a==="priere")location.href="priere.html";
 else if(a==="plan")location.href="plan.html";
+else if(a==="dict")location.href="dictionnaire.html";
+else if(a==="gloss")location.href="admin-glossaire.html";
 else if(a==="contact")location.href="contact.html";
 else if(a==="amsg")location.href="admin-messages.html";
 else if(a==="th")click("#th");
@@ -126,7 +128,7 @@ function fillExtras(){
 var box=sheet.querySelector("#nx");if(!box)return;
 var L=T(),n=unread(),h="";
 if(EX.ann.length)h+='<button type="button" class="r" data-a="news">'+L.news+(n?'<span class="nb">'+n+'</span>':'')+'</button>';
-if(EX.admin){var an=(EX.nu||0)+(EX.pray||0);h+='<button type="button" class="r" data-a="admin"><span>'+L.admin+(an?'<small class="ns">'+esc2(adminLine(true))+'</small>':'')+'</span>'+(an?'<span class="nb">'+an+'</span>':'')+'</button><button type="button" class="r" data-a="amsg"><span>'+L.msgs+'</span>'+(EX.msg?'<span class="nb">'+EX.msg+'</span>':'')+'</button>'}
+if(EX.admin){var an=(EX.nu||0)+(EX.pray||0);h+='<button type="button" class="r" data-a="admin"><span>'+L.admin+(an?'<small class="ns">'+esc2(adminLine(true))+'</small>':'')+'</span>'+(an?'<span class="nb">'+an+'</span>':'')+'</button><button type="button" class="r" data-a="amsg"><span>'+L.msgs+'</span>'+(EX.msg?'<span class="nb">'+EX.msg+'</span>':'')+'</button><button type="button" class="r" data-a="gloss">'+L.gloss+'</button>'}
 if(h)h+='<hr>';
 box.innerHTML=h;
 var vf=sheet.querySelector("#nv");if(vf)vf.textContent=EX.ver?L.ver+" "+EX.ver.version+" · "+new Date(EX.ver.updated_at).toLocaleDateString(document.documentElement.lang==="en"?"en-GB":"fr-FR",{day:"numeric",month:"short",year:"numeric"}):"";
