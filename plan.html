@@ -17,6 +17,7 @@ main{max-width:40rem;margin:0 auto;padding:1rem .8rem 3rem}
 h1{font:600 1.7rem/1.2 Newsreader,Georgia,serif;margin:.2rem 0 .3rem}
 h2{font:600 1.15rem Newsreader,Georgia,serif;color:var(--cl);margin:0 0 .4rem}
 h3{font:600 1rem Newsreader,Georgia,serif;color:var(--cl);margin:.8rem 0 .3rem}
+h2.gh{font:600 1.2rem Newsreader,Georgia,serif;color:var(--fg);margin:1.2rem 0 .5rem}h2.gh:first-child{margin-top:.2rem}
 a.back,button.back{display:inline-block;color:var(--gold);padding:.4rem 0;background:none;border:0;font:inherit;text-decoration:underline;cursor:pointer;min-height:0}
 p.sub{color:var(--mut);margin:0 0 .9rem}
 .card{background:var(--cardbg);border:1.5px solid #D6B75C;border-radius:14px;padding:1rem;margin:0 0 1rem;color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.35)}
@@ -66,13 +67,22 @@ try{const q=JSON.parse(localStorage.getItem("edsp_prefs")||"{}");V=q.verPick&&q.
 
 /* ===== Les plans ===== */
 const PLANS=[
-{id:"jn21",t:"L’Évangile de Jean en 21 jours",d:"Pour commencer : un chapitre par jour pour découvrir Jésus.",n:21},
-{id:"ev30",t:"Les quatre Évangiles en 30 jours",d:"Matthieu, Marc, Luc et Jean : la vie de Jésus en un mois.",n:30},
-{id:"ps31",t:"Psaumes et Proverbes en 31 jours",d:"Cinq psaumes et un proverbe par jour, pour prier et gagner en sagesse.",n:31},
-{id:"act60",t:"Actes, lettres et Apocalypse en 60 jours",d:"La suite des Évangiles : les débuts de l’Église et les lettres des apôtres.",n:60},
-{id:"nt90",t:"Le Nouveau Testament en 90 jours",d:"De Matthieu à l’Apocalypse, environ trois chapitres par jour.",n:90},
-{id:"an1",t:"La Bible en 1 an",d:"Chaque jour, un passage de l’Ancien Testament et un du Nouveau.",n:365},
-{id:"an2",t:"La Bible en 2 ans",d:"Le même parcours à un rythme plus tranquille.",n:730}
+{g:"Pour commencer",id:"jn21",t:"L’Évangile de Jean en 21 jours",d:"Pour commencer : un chapitre par jour pour découvrir Jésus.",n:21},
+{g:"Pour commencer",id:"ev30",t:"Les quatre Évangiles en 30 jours",d:"Matthieu, Marc, Luc et Jean : la vie de Jésus en un mois.",n:30},
+{g:"Prier et méditer",id:"ps31",t:"Psaumes et Proverbes en 31 jours",d:"Cinq psaumes et un proverbe par jour, pour prier et gagner en sagesse.",n:31},
+{g:"Prier et méditer",id:"pr31",t:"Les Proverbes en 31 jours",d:"Un proverbe par jour pendant un mois : la sagesse pour la vie de tous les jours.",n:31},
+{g:"Prier et méditer",id:"ps150",t:"Les Psaumes en 150 jours",d:"Un psaume par jour pendant cinq mois : prier avec les mots de la Bible.",n:150},
+{g:"Nouveau Testament",id:"paul30",t:"Les lettres de Paul en 30 jours",d:"Les treize lettres de Paul, de Romains à Philémon, en un mois.",n:30},
+{g:"Nouveau Testament",id:"act60",t:"Actes, lettres et Apocalypse en 60 jours",d:"La suite des Évangiles : les débuts de l’Église et les lettres des apôtres.",n:60},
+{g:"Nouveau Testament",id:"nt60",t:"Le Nouveau Testament en 60 jours",d:"De Matthieu à l’Apocalypse en deux mois, environ quatre chapitres par jour.",n:60},
+{g:"Nouveau Testament",id:"nt90",t:"Le Nouveau Testament en 90 jours",d:"De Matthieu à l’Apocalypse, environ trois chapitres par jour.",n:90},
+{g:"Ancien Testament",id:"pent60",t:"Le Pentateuque en 60 jours",d:"La Genèse, l’Exode, le Lévitique, les Nombres et le Deutéronome : les fondations de la Bible.",n:60},
+{g:"Ancien Testament",id:"hist90",t:"Les livres historiques en 90 jours",d:"De Josué à Esther : l’histoire d’Israël, de l’entrée dans le pays jusqu’à l’exil et au retour.",n:90},
+{g:"Ancien Testament",id:"prop90",t:"Les prophètes en 90 jours",d:"D’Ésaïe à Malachie : les messages des prophètes.",n:90},
+{g:"Ancien Testament",id:"at365",t:"L’Ancien Testament en 1 an",d:"Tout l’Ancien Testament, à raison de deux ou trois chapitres par jour.",n:365},
+{g:"Toute la Bible",id:"bib180",t:"La Bible en 6 mois",d:"Un passage de l’Ancien et un du Nouveau Testament chaque jour. Rythme soutenu : six à sept chapitres par jour.",n:180},
+{g:"Toute la Bible",id:"an1",t:"La Bible en 1 an",d:"Chaque jour, un passage de l’Ancien Testament et un du Nouveau.",n:365},
+{g:"Toute la Bible",id:"an2",t:"La Bible en 2 ans",d:"Le même parcours à un rythme plus tranquille.",n:730}
 ];
 function chaps(f){const o=[];BK.filter(f).forEach(b=>{for(let c=1;c<=b.nb_chapitres;c++)o.push({b:b.code,c})});return o}
 function seg(list){const o=[];list.forEach(x=>{const l=o[o.length-1];if(l&&l.b===x.b&&x.c===l.c2+1)l.c2=x.c;else o.push({b:x.b,c1:x.c,c2:x.c})});return o}
@@ -83,7 +93,15 @@ if(id==="jn21")d=split(chaps(b=>b.code==="JOH"),21);
 else if(id==="ev30")d=split(chaps(b=>b.ordre>=40&&b.ordre<=43),30);
 else if(id==="act60")d=split(chaps(b=>b.ordre>=44),60);
 else if(id==="nt90")d=split(chaps(b=>b.ordre>=40),90);
-else if(id==="an1"||id==="an2"){const N=id==="an1"?365:730,ot=split(chaps(b=>b.ordre<=39),N),nt=split(chaps(b=>b.ordre>=40),N);d=ot.map((x,i)=>x.concat(nt[i]))}
+else if(id==="ps150")d=split(chaps(b=>b.code==="PSA"),150);
+else if(id==="pr31")d=split(chaps(b=>b.code==="PRO"),31);
+else if(id==="paul30"){const P=["ROM","1CO","2CO","GAL","EPH","PHI","COL","1TH","2TH","1TI","2TI","TIT","PHM"];d=split(chaps(b=>P.includes(b.code)),30)}
+else if(id==="pent60")d=split(chaps(b=>b.ordre<=5),60);
+else if(id==="hist90")d=split(chaps(b=>b.ordre>=6&&b.ordre<=17),90);
+else if(id==="prop90")d=split(chaps(b=>b.ordre>=23&&b.ordre<=39),90);
+else if(id==="at365")d=split(chaps(b=>b.ordre<=39),365);
+else if(id==="nt60")d=split(chaps(b=>b.ordre>=40),60);
+else if(id==="an1"||id==="an2"||id==="bib180"){const N=id==="an1"?365:id==="an2"?730:180,ot=split(chaps(b=>b.ordre<=39),N),nt=split(chaps(b=>b.ordre>=40),N);d=ot.map((x,i)=>x.concat(nt[i]))}
 else if(id==="ps31"){d=[];for(let k=1;k<=31;k++){const s=[];if(k<=30)[k,k+30,k+60,k+90,k+120].forEach(p=>{if(p<=150)s.push({b:"PSA",c1:p,c2:p})});s.push({b:"PRO",c1:k,c2:k});d.push(s)}}
 return CACHE[id]=d}
 const bn=c=>{const k=BK.find(b=>b.code===c)||{};return (((VR.find(v=>v.code===V)||{}).langue==="en")?k.nom_en:k.nom_fr)||c};
@@ -94,8 +112,9 @@ function status(m,e){const x=$("#st");if(!x)return;x.textContent=m;x.className="
 
 /* ===== Écrans ===== */
 function list(){CUR=null;ask=false;
-$("#app").innerHTML=PLANS.map(p=>{const n=done(p.id).length,pc=Math.round(n/p.n*100);
-return `<button class="pl" data-p="${p.id}"><b>${esc(p.t)}</b><span>${esc(p.d)}</span>${n?`<div class="pg" role="img" aria-label="${pc} %"><i style="width:${pc}%"></i></div><span>${n} / ${p.n} jours lus${n>=p.n?" · terminé":""}</span>`:`<span>${p.n} jours</span>`}</button>`}).join("")}
+let lastG="";
+$("#app").innerHTML=PLANS.map(p=>{const n=done(p.id).length,pc=Math.round(n/p.n*100),gh=p.g!==lastG?(lastG=p.g,`<h2 class="gh">${esc(p.g)}</h2>`):"";
+return gh+`<button class="pl" data-p="${p.id}"><b>${esc(p.t)}</b><span>${esc(p.d)}</span>${n?`<div class="pg" role="img" aria-label="${pc} %"><i style="width:${pc}%"></i></div><span>${n} / ${p.n} jours lus${n>=p.n?" · terminé":""}</span>`:`<span>${p.n} jours</span>`}</button>`}).join("")}
 function open(id){CUR=id;OPEN=false;ask=false;DAY=Math.min(cur(id),make(id).length);show()}
 function show(){const p=PLANS.find(x=>x.id===CUR),days=make(CUR),n=days.length,d=new Set(done(CUR)),pc=Math.round(d.size/n*100),segs=days[DAY-1]||[],isDone=d.has(DAY);
 const vs=VR.length?VR:[{code:"LSG"},{code:"WEB"}];
