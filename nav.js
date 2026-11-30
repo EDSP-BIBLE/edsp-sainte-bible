@@ -106,7 +106,7 @@ if(t==="plus"){var o=sheet.hidden;sheet.hidden=!o;b.setAttribute("aria-expanded"
 closeSheet();
 if(t==="lire"){var r=$("#tcb")||$("#crb")||$("#nvb")||$("#bk0");if(r)r.click();else scrollTo(0,0)}
 else if(t==="contenu"){if(!$("#tcb"))click("#tc");else scrollTo(0,0)}
-else if(t==="cours"){if(!$("#crb"))click("#cr");else if($("#crl"))click("#crl");else scrollTo(0,0)}
+else if(t==="cours"){if(!$("#crb"))click("#cr");else if($("#crl"))click("#crl");else if($("#crg"))click("#crg");else scrollTo(0,0)}
 else if(t==="sermon"){goFrom("sermon.html",curOrigin())}});
 sheet.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.p){setPal(b.dataset.p);build();return}if(b.dataset.j){setJ(b.dataset.j);build();return}var a=b.dataset.a;
 if(a==="sm"||a==="bg"){click("#"+a);return}
