@@ -1,7 +1,7 @@
 /* EDSP-Sainte Bible : barre d'onglets en bas (5 entrées) + menu « Plus » */
 (function(){
-var FR={lire:"Lire",contenu:"Contenu",cours:"Cours",sermon:"Sermon",plus:"Plus",notes:"Mes notes et surlignages",taille:"Taille du texte",theme:"Changer le thème",lang:"English",out:"Se déconnecter",news:"Nouveautés",admin:"Espace super admin",close:"Fermer",priere:"Sujets de prière",plan:"Plans de lecture",dict:"Dictionnaire biblique",gloss:"Glossaire (modifier)",contact:"Contacter l’équipe",msgs:"Messages reçus",ver:"Version",upd:"Une nouvelle version est disponible.",refresh:"Actualiser",jes:"Paroles de Jésus",j_rouge:"Rouge foncé",j_bordeaux:"Bordeaux",j_bleu:"Bleu nuit",j_off:"Désactivé",pal:"Couleurs",p_logo:"Logo",p_ocean:"Océan",p_aurore:"Aurore",p_foret:"Forêt",p_classic:"Classique"};
-var EN={lire:"Read",contenu:"Contents",cours:"Course",sermon:"Sermon",plus:"More",notes:"My notes and highlights",taille:"Text size",theme:"Switch theme",lang:"Français",out:"Log out",news:"What’s new",admin:"Super admin area",close:"Close",priere:"Prayer requests",plan:"Reading plans",dict:"Bible dictionary",gloss:"Dictionary editor",contact:"Contact the team",msgs:"Messages received",ver:"Version",upd:"A new version is available.",refresh:"Refresh",jes:"Words of Jesus",j_rouge:"Dark red",j_bordeaux:"Burgundy",j_bleu:"Navy",j_off:"Off",pal:"Colours",p_logo:"Logo",p_ocean:"Ocean",p_aurore:"Dawn",p_foret:"Forest",p_classic:"Classic"};
+var FR={lire:"Lire",contenu:"Contenu",cours:"Cours",sermon:"Sermon",plus:"Plus",notes:"Mes notes et surlignages",taille:"Taille du texte",theme:"Changer le thème",lang:"English",out:"Se déconnecter",news:"Nouveautés",admin:"Espace super admin",close:"Fermer",priere:"Sujets de prière",plan:"Plans de lecture",dict:"Dictionnaire biblique",gloss:"Glossaire (modifier)",contact:"Contacter l’équipe",msgs:"Messages reçus",ver:"Version",upd:"Une nouvelle version est disponible.",refresh:"Actualiser",u_run:"Mise à jour en cours…",u_sub:"L’application redémarre dans quelques secondes. Ne la fermez pas.",u_wait:"Mise à jour prête : elle s’installera dès que vous aurez fini d’écrire.",u_done:"L’application est à jour.",jes:"Paroles de Jésus",j_rouge:"Rouge foncé",j_bordeaux:"Bordeaux",j_bleu:"Bleu nuit",j_off:"Désactivé",pal:"Couleurs",p_logo:"Logo",p_ocean:"Océan",p_aurore:"Aurore",p_foret:"Forêt",p_classic:"Classique"};
+var EN={lire:"Read",contenu:"Contents",cours:"Course",sermon:"Sermon",plus:"More",notes:"My notes and highlights",taille:"Text size",theme:"Switch theme",lang:"Français",out:"Log out",news:"What’s new",admin:"Super admin area",close:"Close",priere:"Prayer requests",plan:"Reading plans",dict:"Bible dictionary",gloss:"Dictionary editor",contact:"Contact the team",msgs:"Messages received",ver:"Version",upd:"A new version is available.",refresh:"Refresh",u_run:"Updating…",u_sub:"The app will restart in a few seconds. Please do not close it.",u_wait:"Update ready: it will install as soon as you stop typing.",u_done:"The app is up to date.",jes:"Words of Jesus",j_rouge:"Dark red",j_bordeaux:"Burgundy",j_bleu:"Navy",j_off:"Off",pal:"Colours",p_logo:"Logo",p_ocean:"Ocean",p_aurore:"Dawn",p_foret:"Forest",p_classic:"Classic"};
 function svg(p){return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
 var IC={
 lire:'<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/>',
@@ -69,6 +69,7 @@ css.textContent+="#splash{background:var(--splash)!important}#splash #nlogo{widt
 css.textContent+=".nsheet .pr{flex-direction:column;align-items:flex-start;justify-content:center;gap:.45rem;min-height:0;padding:.6rem .8rem}.nsheet .pz{display:flex;gap:.5rem}.nsheet .pz button{width:2.4rem;height:2.4rem;border-radius:50%;border:2px solid var(--line);padding:0;cursor:pointer}.nsheet .pz button{color:var(--fg);font-size:1rem}.nsheet .pz button[aria-pressed=true]{border-color:var(--fg);box-shadow:0 0 0 2px var(--gold)}";
 css.textContent+=".nsheet .ns{display:block;font-size:.76rem;font-weight:400;color:var(--mut);margin-top:.1rem}.nupd.adm{top:calc(4.4rem + env(safe-area-inset-top,0px))}";
 css.textContent+=".nsheet{max-height:calc(100vh - 6rem - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px));max-height:calc(100dvh - 6rem - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}";
+css.textContent+=".nupd.auto{font-size:1rem;padding:.85rem 1rem;border-width:2px}.nupd .spin{flex:none;width:1.2rem;height:1.2rem;border:3px solid var(--deept);border-top-color:transparent;border-radius:50%;animation:nsp .9s linear infinite}@keyframes nsp{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.nupd .spin{animation:none}}.nupd.done{border-color:var(--gold)}";
 document.head.appendChild(css);
 var spl=document.getElementById("splash");
 if(spl&&!document.getElementById("nlogo")){var lg=document.createElement("img");lg.id="nlogo";lg.src="icon-192.png";lg.alt="";lg.width=104;lg.height=104;spl.insertBefore(lg,spl.firstChild)}
@@ -77,6 +78,7 @@ var sheet=document.createElement("div");sheet.className="nsheet";sheet.hidden=tr
 document.body.appendChild(nav);document.body.appendChild(sheet);
 var $=function(s){return document.querySelector(s)};
 try{sessionStorage.removeItem("edsp_from")}catch(e){}
+var updDone=null;try{updDone=sessionStorage.getItem("edsp_upd_done");if(updDone)sessionStorage.removeItem("edsp_upd_done")}catch(e){}
 var pendPlus=location.hash==="#plus",pendBack=null,hmB=/^#back=(contenu|cours|notes|lire)(?:\.(\d+))?$/.exec(location.hash);if(hmB)pendBack={t:hmB[1],l:hmB[2]};
 var notesFromPlus=false;
 function curOrigin(){var a=active();if(a===1)return "contenu";if(a===2)return "cours"+((typeof S!=="undefined"&&S.lesson!=null)?"."+S.lesson:"");if(a===4)return "notes";return "lire"}
@@ -204,6 +206,31 @@ var seen=null;try{var s=localStorage.getItem("edsp_adm_seen");seen=s===null?null
 if(EX.tot!==null&&seen===null){try{localStorage.setItem("edsp_adm_seen",String(EX.tot))}catch(e){}seen=EX.tot}
 EX.nu=EX.tot!==null&&seen!==null?Math.max(0,EX.tot-seen):0;
 fillExtras();adminToast()}).catch(function(){})}
+/* ---- Mise à jour automatique : l'application se met à jour toute seule et le montre à l'écran ---- */
+var UPD={base:null,lm:null,busy:false},ASSETS=["index.html","nav.js","palette.js"];
+function knob(k,d){return typeof window[k]==="number"?window[k]:d}
+function sigOf(){return Promise.all(ASSETS.map(function(u){return fetch(u,{method:"HEAD",cache:"no-store"}).then(function(r){if(!r.ok)return "";if(u==="index.html")UPD.lm=r.headers.get("last-modified");return r.headers.get("etag")||r.headers.get("last-modified")||r.headers.get("content-length")||""}).catch(function(){return ""})})).then(function(a){return a.every(Boolean)?a.join("|"):null})}
+function newer(s){var st=UPD.lm&&(Date.parse(UPD.lm)-Date.parse(document.lastModified)>2000);return !!(s&&(st||(UPD.base&&s!==UPD.base)))}
+sigOf().then(function(s){UPD.base=s});
+function checkCode(){if(UPD.busy)return;sigOf().then(function(s){if(!newer(s))return;
+setTimeout(function(){sigOf().then(function(s2){if(s2===s&&newer(s2))autoUpdate("")})},knob("__edspConfirmMs",15000))})}
+function typing(){var e=document.activeElement;return !!(e&&e.value&&(e.tagName==="TEXTAREA"||(e.tagName==="INPUT"&&/^(text|search|email|password|tel|url)$/i.test(e.type||"text"))))}
+function autoUpdate(v){if(UPD.busy)return;
+var last=0;try{last=+sessionStorage.getItem("edsp_upd")||0}catch(e){}
+if(Date.now()-last<knob("__edspMinGapMs",300000)){if(v)showUpdate(v);return}
+UPD.busy=true;var L=T(),d=document.createElement("div");d.className="nupd auto";d.setAttribute("role","status");d.setAttribute("aria-live","polite");
+d.innerHTML='<i class="spin" aria-hidden="true"></i><span></span>';document.body.appendChild(d);var sp=d.querySelector("span");
+function go(){sp.textContent=L.u_run+(v?" ("+v+")":"")+" "+L.u_sub;
+setTimeout(function(){
+try{sessionStorage.setItem("edsp_upd",String(Date.now()));sessionStorage.setItem("edsp_upd_done",v||"1")}catch(e){}
+try{var o=curOrigin();history.replaceState(null,"",location.pathname+location.search+(!sheet.hidden?"#plus":(o!=="lire"?"#back="+o:"")))}catch(e){}
+var done=false,fin=function(){if(!done){done=true;location.reload()}};
+Promise.all(ASSETS.map(function(u){return fetch(u,{cache:"reload"}).catch(function(){})})).then(fin);setTimeout(fin,6000)},knob("__edspBannerMs",3000))}
+function tryGo(){if(typing()){sp.textContent=L.u_wait;setTimeout(tryGo,4000)}else go()}
+tryGo()}
+function showDone(v){var L=T(),d=document.createElement("div");d.className="nupd done";d.setAttribute("role","status");
+d.innerHTML='<span></span><button type="button" class="x" aria-label="'+L.close+'">✕</button>';d.querySelector("span").textContent="✓ "+L.u_done+(v&&v!=="1"?" ("+v+")":"");
+d.querySelector(".x").onclick=function(){d.remove()};document.body.appendChild(d);setTimeout(function(){d.remove()},5000)}
 function showUpdate(v){
 if($(".nupd"))return;
 var L=T(),d=document.createElement("div");d.className="nupd";d.setAttribute("role","status");
@@ -216,12 +243,13 @@ function checkVersion(){
 if(!exKey||typeof sb==="undefined"||!sb)return;
 sb.from("app_info").select("version,updated_at").eq("id",1).limit(1).then(function(r){
 var v=r&&r.data&&r.data[0];if(!v||!EX.ver)return;
-if(v.version!==EX.ver.version){EX.ver=v;fillExtras();showUpdate(v.version)}
+if(v.version!==EX.ver.version){EX.ver=v;fillExtras();autoUpdate(v.version)}
 }).catch(function(){})
 }
-document.addEventListener("visibilitychange",function(){if(!document.hidden){checkVersion();adminCounts()}});
-setInterval(function(){checkVersion();adminCounts()},600000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden){checkVersion();checkCode();adminCounts()}});
+setInterval(function(){checkVersion();checkCode();adminCounts()},120000);
+setTimeout(checkCode,20000);
 
-
+if(updDone)showDone(updDone);
 sync();
 })();
