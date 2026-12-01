@@ -17,6 +17,7 @@ main{max-width:40rem;margin:0 auto;padding:1rem .8rem 3rem}
 h1{font:600 1.7rem/1.2 Newsreader,Georgia,serif;margin:.2rem 0 .3rem}
 h2{font:600 1.15rem Newsreader,Georgia,serif;color:var(--cl);margin:0 0 .4rem}
 h3{font:600 1rem Newsreader,Georgia,serif;color:var(--cl);margin:.8rem 0 .3rem}
+details.tips{padding:.2rem 1rem}.tips summary{cursor:pointer;font:600 1.1rem Newsreader,Georgia,serif;color:var(--cl);list-style:none;min-height:2.75rem;display:flex;align-items:center;justify-content:space-between}.tips summary::-webkit-details-marker{display:none}.tips summary::after{content:"＋";font-weight:400}.tips[open] summary::after{content:"−"}.tips ul{margin:.2rem 0 .6rem;padding-left:1.2rem}.tips li{margin:.45rem 0}
 h2.gh{font:600 1.2rem Newsreader,Georgia,serif;color:var(--fg);margin:1.2rem 0 .5rem}h2.gh:first-child{margin-top:.2rem}
 a.back,button.back{display:inline-block;color:var(--gold);padding:.4rem 0;background:none;border:0;font:inherit;text-decoration:underline;cursor:pointer;min-height:0}
 p.sub{color:var(--mut);margin:0 0 .9rem}
@@ -66,6 +67,7 @@ let U=null,BK=[],VR=[],V="LSG",CUR=null,DAY=1,DONE={},TX={},OPEN=false,ask=false
 try{const q=JSON.parse(localStorage.getItem("edsp_prefs")||"{}");V=q.verPick&&q.ver?q.ver:(q.lang==="en"?"WEB":"LSG")}catch(e){}
 
 /* ===== Les plans ===== */
+const TIPS='<details class="card tips"><summary>💡 Conseils pour bien commencer</summary><ul><li>Commencez par un Évangile, Marc ou Jean, puis lisez les Actes des apôtres. Ajoutez un psaume de temps en temps.</li><li>Lisez des passages entiers plutôt que des versets isolés : le contexte aide à comprendre.</li><li>Servez-vous des surligneurs et des notes de l’application pour garder ce qui vous frappe et vos questions.</li><li>Comparez les deux traductions proposées quand un passage vous paraît difficile.</li><li>N’hésitez pas à en parler avec des personnes qui connaissent bien la Bible.</li></ul></details>';
 const PLANS=[
 {g:"Pour commencer",id:"jn21",t:"L’Évangile de Jean en 21 jours",d:"Pour commencer : un chapitre par jour pour découvrir Jésus.",n:21},
 {g:"Pour commencer",id:"ev30",t:"Les quatre Évangiles en 30 jours",d:"Matthieu, Marc, Luc et Jean : la vie de Jésus en un mois.",n:30},
@@ -113,7 +115,7 @@ function status(m,e){const x=$("#st");if(!x)return;x.textContent=m;x.className="
 /* ===== Écrans ===== */
 function list(){CUR=null;ask=false;
 let lastG="";
-$("#app").innerHTML=PLANS.map(p=>{const n=done(p.id).length,pc=Math.round(n/p.n*100),gh=p.g!==lastG?(lastG=p.g,`<h2 class="gh">${esc(p.g)}</h2>`):"";
+$("#app").innerHTML=TIPS+PLANS.map(p=>{const n=done(p.id).length,pc=Math.round(n/p.n*100),gh=p.g!==lastG?(lastG=p.g,`<h2 class="gh">${esc(p.g)}</h2>`):"";
 return gh+`<button class="pl" data-p="${p.id}"><b>${esc(p.t)}</b><span>${esc(p.d)}</span>${n?`<div class="pg" role="img" aria-label="${pc} %"><i style="width:${pc}%"></i></div><span>${n} / ${p.n} jours lus${n>=p.n?" · terminé":""}</span>`:`<span>${p.n} jours</span>`}</button>`}).join("")}
 function open(id){CUR=id;OPEN=false;ask=false;DAY=Math.min(cur(id),make(id).length);show()}
 function show(){const p=PLANS.find(x=>x.id===CUR),days=make(CUR),n=days.length,d=new Set(done(CUR)),pc=Math.round(d.size/n*100),segs=days[DAY-1]||[],isDone=d.has(DAY);
