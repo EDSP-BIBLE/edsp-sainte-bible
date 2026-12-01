@@ -57,6 +57,7 @@ select{font:inherit;color:var(--ink);background:#C4BC8C;border:1px solid rgba(30
 <div id="app" hidden></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="offline.js"></script>
 <script>
 /* Même adresse et même clé publique (anon) que index.html. Chacun ne voit que sa propre progression (protégé par la base de données). */
 const SB_URL="https://wkgbhmrfhvcljtvbocxu.supabase.co", SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndrZ2JobXJmaHZjbGp0dmJvY3h1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMyMjUxMDYsImV4cCI6MjEwODgwMTEwNn0.vOMkUz5xHmfgO3ymDLZqSwYr7XIBDBetNUNSRp5exOs";
@@ -132,11 +133,19 @@ if(OPEN)loadText()}
 async function loadText(){const box=$("#tx");if(!box)return;box.innerHTML='<p class="pn">Chargement…</p>';const my=CUR+"|"+DAY+"|"+V;
 const segs=make(CUR)[DAY-1]||[];let out="";
 try{for(const s of segs){const k=V+"|"+s.b+"|"+s.c1+"|"+s.c2;
-if(!TX[k]){const {data,error}=await sb.from("versets").select("chapitre,verset,texte").eq("version",V).eq("livre",s.b).gte("chapitre",s.c1).lte("chapitre",s.c2).order("chapitre").order("verset");if(error)throw error;TX[k]=data||[]}
+if(!TX[k]){let rows=null;try{rows=await edspOff.range(V,s.b,s.c1,s.c2)}catch(e){}
+if(!rows){const {data,error}=await sb.from("versets").select("chapitre,verset,texte").eq("version",V).eq("livre",s.b).gte("chapitre",s.c1).lte("chapitre",s.c2).order("chapitre").order("verset");if(error)throw error;rows=data||[];
+try{const mm={};rows.forEach(x=>{(mm[x.chapitre]=mm[x.chapitre]||[]).push(x)});Object.keys(mm).forEach(c=>edspOff.saveChapter(V,s.b,+c,mm[c]))}catch(e){}}
+TX[k]=rows}
 let ch=0;out+="<h3>"+esc(bn(s.b))+"</h3>";TX[k].forEach(v=>{if(v.chapitre!==ch){ch=v.chapitre;out+='<p><b>'+esc(bn(s.b))+" "+ch+"</b></p>"}out+='<p><span class="vn">'+v.verset+"</span>"+esc(v.texte)+"</p>"})}}
-catch(e){if(my===CUR+"|"+DAY+"|"+V&&$("#tx"))$("#tx").innerHTML='<p class="pn">Impossible de charger le texte pour le moment.</p>';return}
+catch(e){if(my===CUR+"|"+DAY+"|"+V&&$("#tx"))$("#tx").innerHTML='<p class="pn">'+(navigator.onLine===false?"Ce passage n’est pas disponible hors ligne. Téléchargez la Bible dans Plus, « Utiliser hors ligne ».":"Impossible de charger le texte pour le moment.")+'</p>';return}
 if(my===CUR+"|"+DAY+"|"+V&&$("#tx"))$("#tx").innerHTML=out||'<p class="pn">Texte non disponible dans cette version.</p>'}
-async function saveDone(id){const {error}=await sb.from("plans_lecture").upsert({user_id:U.id,plan:id,jours_lus:done(id),updated_at:new Date().toISOString()},{onConflict:"user_id,plan"});return !error}
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){}return null};
+const dirty=()=>LS("edsp_plans_dirty")||{};
+const push=id=>sb.from("plans_lecture").upsert({user_id:U.id,plan:id,jours_lus:done(id),updated_at:new Date().toISOString()},{onConflict:"user_id,plan"});
+async function flush(){if(!U)return;const dd=dirty();for(const id of Object.keys(dd)){const r=await push(id);if(!r.error){const d2=dirty();delete d2[id];LS("edsp_plans_dirty",d2)}}}
+async function saveDone(id){LS("edsp_plans",DONE);const r=await push(id);if(!r.error){const d2=dirty();if(d2[id]){delete d2[id];LS("edsp_plans_dirty",d2)}return "ok"}
+if(navigator.onLine===false){const d2=dirty();d2[id]=1;LS("edsp_plans_dirty",d2);return "local"}return false}
 document.addEventListener("click",async e=>{const t=e.target.closest("button");if(!t||!U)return;
 if(t.dataset.p){open(t.dataset.p);scrollTo(0,0);return}
 if(!CUR)return;const n=make(CUR).length;
@@ -147,18 +156,21 @@ else if(t.id==="nt"){DAY++;OPEN=false;show();scrollTo(0,0)}
 else if(t.id==="rd"){OPEN=!OPEN;show()}
 else if(t.id==="mk"){const s=new Set(done(CUR));const had=s.has(DAY);if(had)s.delete(DAY);else s.add(DAY);const prev=DONE[CUR];DONE[CUR]=[...s].sort((a,b)=>a-b);
 const ok=await saveDone(CUR);if(!ok){DONE[CUR]=prev||[];show();status("L’enregistrement a échoué. Réessayez dans un instant.",1);return}
-if(!had&&DAY<n){DAY++;OPEN=false}show();status(had?"Jour remis à lire.":"Enregistré. Bonne lecture !")}
+if(!had&&DAY<n){DAY++;OPEN=false}show();status(ok==="local"?"Enregistré sur cet appareil. Il sera envoyé dès le retour d’internet.":(had?"Jour remis à lire.":"Enregistré. Bonne lecture !"))}
 else if(t.id==="rs"){if(!ask){ask=true;show();return}ask=false;const {error}=await sb.from("plans_lecture").delete().eq("plan",CUR);if(error){show();status("La suppression a échoué.",1);return}DONE[CUR]=[];DAY=1;OPEN=false;show()}});
 document.addEventListener("change",e=>{if(e.target.id==="dsel"){DAY=+e.target.value;OPEN=false;show()}else if(e.target.id==="ver"){V=e.target.value;OPEN=true;show()}});
 function say(h){const m=$("#msg");m.innerHTML=h;m.hidden=false}
 (async()=>{
-const {data:{session}}=await sb.auth.getSession();
+const session=await edspOff.session(sb);
 if(!session){say('<h2>Connexion nécessaire</h2><p class="pn">Connectez-vous d’abord dans l’application, puis revenez ici.</p><a class="back" style="color:var(--cl)" href="index.html">Aller à la connexion</a>');return}
 U=session.user;
-const [a,b,c]=await Promise.all([sb.from("livres").select("code,ordre,nom_fr,nom_en,nb_chapitres").order("ordre"),sb.from("versions").select("code,nom,langue").order("code"),sb.from("plans_lecture").select("plan,jours_lus")]);
-if(!a.data||!a.data.length){say("<h2>Chargement impossible</h2><p class=\"pn\">Réessayez dans un instant.</p>");return}
-BK=a.data;VR=(b.data&&b.data.length)?b.data:[{code:"LSG",nom:"Louis Segond 1910",langue:"fr"},{code:"WEB",nom:"World English Bible",langue:"en"}];if(!VR.some(v=>v.code===V))V=VR[0].code;
-(c.data||[]).forEach(r=>{DONE[r.plan]=r.jours_lus||[]});
+let a,b,c;try{[a,b,c]=await Promise.all([sb.from("livres").select("code,ordre,nom_fr,nom_en,nb_chapitres").order("ordre"),sb.from("versions").select("code,nom,langue").order("code"),sb.from("plans_lecture").select("plan,jours_lus")])}catch(e){a=b=c={}}
+let bk=a&&a.data,vs=b&&b.data;if(bk&&bk.length)LS("edsp_books",bk);else bk=LS("edsp_books");if(vs&&vs.length)LS("edsp_versions",vs);else vs=LS("edsp_versions");
+if(!bk||!bk.length){say("<h2>Chargement impossible</h2><p class=\"pn\">Réessayez dans un instant.</p>");return}
+BK=bk;VR=(vs&&vs.length)?vs:[{code:"LSG",nom:"Louis Segond 1910",langue:"fr"},{code:"WEB",nom:"World English Bible",langue:"en"}];if(!VR.some(v=>v.code===V))V=VR[0].code;
+if(c&&c.data){c.data.forEach(r=>{DONE[r.plan]=r.jours_lus||[]})}else Object.assign(DONE,LS("edsp_plans")||{});
+{const loc=LS("edsp_plans")||{},dd=dirty();Object.keys(dd).forEach(id=>{if(loc[id])DONE[id]=loc[id]});LS("edsp_plans",DONE);flush()}
+window.addEventListener("online",flush);
 $("#app").hidden=false;list()})();
 </script>
 </body>
