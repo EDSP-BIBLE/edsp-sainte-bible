@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Enseignements · EDSP-Sainte Bible</title>
+<meta name="theme-color" content="#5B21B6">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--page:linear-gradient(160deg,#2A190F 0%,#1E2A18 55%,#0F2A1C 100%);--fg:#E6DDBF;--mut:#BDB394;--gold:#D6B75C;--line:rgba(214,183,92,.38);--ink:#1E1A10;--cm:#2A2514;--cl:#2E1E02;--btn:#26331F;--on:#E6DDBF;--ok:#1F4D2B;--err:#7A1A10;--cardbg:linear-gradient(145deg,#B4AA79,#9D9461);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{background:#1E2A18}html,body{margin:0}
+body{background:var(--page);background-attachment:fixed;color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:40rem;margin:0 auto;padding:1rem .8rem 3rem}
+h1{font:600 1.7rem/1.2 Newsreader,Georgia,serif;margin:.2rem 0 .3rem}
+h2{font:600 1.15rem Newsreader,Georgia,serif;color:var(--cl);margin:0 0 .6rem}
+a.back{display:inline-block;color:var(--gold);padding:.4rem 0}
+p.sub{color:var(--mut);margin:0 0 .9rem}
+.card{background:var(--cardbg);border:1.5px solid #D6B75C;border-radius:14px;padding:1rem;margin:0 0 1rem;color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+label{display:block;font-weight:600;margin:.8rem 0 .25rem}label:first-of-type{margin-top:0}
+.hint{font-weight:400;color:var(--cm);font-size:.86rem}
+select,textarea{width:100%;font:inherit;color:var(--ink);background:#C4BC8C;border:1px solid rgba(30,26,16,.28);border-radius:6px;padding:.6rem .7rem;min-height:2.75rem}
+textarea{min-height:9rem;resize:vertical;line-height:1.45}
+.cnt{text-align:right;font-size:.82rem;color:var(--cm);margin-top:.2rem}
+button{font:inherit;cursor:pointer;min-height:2.75rem;padding:0 1.1rem;border-radius:6px;border:1px solid rgba(30,26,16,.3);background:#C4BC8C;color:var(--ink)}
+button.p{background:var(--btn);color:var(--on);border:0;font-weight:600;width:100%;margin-top:1rem}
+button.d{background:var(--err);color:#fff;border:0}
+.st{min-height:1.3rem;font-size:.95rem;margin:.6rem 0 0;color:var(--ok)}.st.e{color:var(--err)}
+.pn{color:var(--cm);font-size:.9rem;margin:.3rem 0}
+.it{border-bottom:1px solid rgba(30,26,16,.25);padding:.75rem 0}.it:last-child{border-bottom:0}
+.it p{margin:.3rem 0;white-space:pre-wrap;word-break:break-word;font-family:Newsreader,Georgia,serif;font-size:1.05rem;line-height:1.5}
+.um{font-size:.86rem;color:var(--cm);word-break:break-word}
+.bd{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:.05rem .55rem;margin-left:.3rem;background:var(--cl);color:#fff}
+.bd.g{background:var(--ok)}.bd.o{background:#8A5A12}.bd.r{background:var(--err)}
+.bar{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.4rem}.bar button,.bar a.bt{min-height:2.4rem}
+a.bt{display:inline-flex;align-items:center;padding:0 1rem;border-radius:6px;border:1px solid rgba(30,26,16,.3);background:#C4BC8C;color:var(--ink);text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+
+.az{display:flex;flex-wrap:wrap;gap:.3rem;margin:.6rem 0 0}.az button{min-height:2.2rem;min-width:2.2rem;padding:0 .3rem;font-weight:700}
+.lt{font:600 1.3rem Newsreader,Georgia,serif;color:var(--cl);margin:1rem 0 .4rem;border-bottom:1px solid rgba(30,26,16,.28)}
+details.en{border-bottom:1px solid rgba(30,26,16,.2);padding:.1rem 0}details.en>summary{cursor:pointer;font-weight:700;padding:.7rem .2rem;list-style:none;min-height:2.75rem}
+details.en>summary::-webkit-details-marker{display:none}details.en>summary::after{content:"＋";float:right;font-weight:400}details.en[open]>summary::after{content:"−"}
+.en .df{font-family:Newsreader,Georgia,serif;font-size:1.08rem;line-height:1.6;margin:.2rem .2rem .6rem;white-space:pre-wrap}
+.en .oth,.en .rf{font-size:.9rem;color:var(--cm);margin:.2rem .2rem}.en .rf a{color:var(--cl)}
+.en .bar{margin:.4rem .2rem .8rem}
+input[type=search],input[type=text]{width:100%;font:inherit;color:var(--ink);background:#C4BC8C;border:1px solid rgba(30,26,16,.28);border-radius:6px;padding:.6rem .7rem;min-height:2.75rem}
+
+.f2 label{margin-top:.9rem}.f2 textarea{min-height:7rem}.f2 .row2{display:grid;grid-template-columns:5.5rem 1fr;gap:.6rem}
+.nr{margin-top:.6rem;padding:.7rem;border-radius:10px;background:rgba(30,26,16,.1)}
+.ck{display:flex;align-items:flex-start;gap:.6rem;font-weight:400;margin-top:1rem}.ck input{width:1.3rem;height:1.3rem;min-height:0;flex:none;margin:.1rem 0 0}
+.gt{font:600 1.05rem Newsreader,Georgia,serif;color:var(--cl);margin:1rem 0 .2rem;border-bottom:1px solid rgba(30,26,16,.28)}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.65);display:flex;align-items:flex-start;justify-content:center;padding:1rem;overflow:auto}
+.ov .card{max-width:34rem;width:100%;margin:2rem 0}.ov dt{font-weight:700;margin-top:.6rem}.ov dd{margin:.1rem 0 .3rem}
+.ov p{margin:.4rem 0 .7rem;color:var(--ink);font-family:Newsreader,Georgia,serif;font-size:1.05rem;line-height:1.6}.ov ul{padding-left:1.2rem}
+</style>
+<script src="palette.js"></script>
+</head>
+<body>
+<main>
+<a class="back" href="index.html">← Retour à la Bible</a>
+<h1>Écrire un enseignement</h1>
+<p class="sub">Écris un enseignement et choisis la rubrique du cours où il apparaîtra. Réservé au propriétaire de l’application.</p>
+<div id="msg" class="card" hidden></div>
+<div id="app" hidden>
+<div class="card f2"><h2 id="ft">Nouvel enseignement</h2>
+<label for="ti" style="margin-top:0">Titre</label>
+<div class="row2"><input id="ic" type="text" maxlength="8" placeholder="📖" aria-label="Icône (facultatif)"><input id="ti" type="text" maxlength="150" autocomplete="off"></div>
+<label for="rb">Rubrique du cours</label><select id="rb"></select>
+<div class="nr" id="nr" hidden><label for="nrt" style="margin-top:0">Nom de la nouvelle rubrique</label><div class="row2"><input id="nri" type="text" maxlength="8" placeholder="📚" aria-label="Icône de la rubrique"><input id="nrt" type="text" maxlength="80" autocomplete="off"></div></div>
+<label for="p1">Le texte <span class="hint">(laisse une ligne vide entre deux paragraphes)</span></label><textarea id="p1" style="min-height:11rem"></textarea>
+<label for="u1">Liste à puces <span class="hint">(facultatif : un point par ligne)</span></label><textarea id="u1"></textarea>
+<label for="p2">Texte après la liste <span class="hint">(facultatif)</span></label><textarea id="p2"></textarea>
+<label for="d1">Vocabulaire <span class="hint">(facultatif : un mot par ligne, sous la forme Mot | Définition)</span></label><textarea id="d1"></textarea>
+<label for="l1">Versets à lire <span class="hint">(facultatif : séparés par des points-virgules, par exemple Jean 3:16; Romains 5:8)</span></label><input id="l1" type="text" maxlength="400" autocomplete="off">
+<label class="ck" for="pu"><input id="pu" type="checkbox" checked><span>Publié : visible par tous les utilisateurs <span class="hint">(décoche pour garder un brouillon que toi seul vois)</span></span></label>
+<div class="bar"><button class="p" id="sv" type="button" style="margin-top:0;width:auto;padding:0 1.4rem">Enregistrer</button><button id="pv" type="button">Aperçu</button><button id="cx" type="button" hidden>Annuler la modification</button></div>
+<div class="st" id="st" role="status"></div></div>
+<div class="card"><h2>Mes enseignements <span class="hint" id="cnt"></span></h2><div id="list"><p class="pn">Chargement…</p></div></div>
+<div class="card"><h2>Mes rubriques</h2><p class="pn">Les rubriques de départ (Bible, Au temps de Jésus, Les fondements de la foi, Mesures temps et alphabets) ne se modifient pas ici. Voici celles que tu as créées.</p><div id="rubs"></div></div>
+</div>
+</main>
+<div class="ov" id="ov" hidden><div class="card"><div id="ovc"></div><div class="bar"><button class="p" id="ovx" type="button" style="margin-top:0;width:auto;padding:0 1.4rem">Fermer l’aperçu</button></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const SB_URL="https://wkgbhmrfhvcljtvbocxu.supabase.co", SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndrZ2JobXJmaHZjbGp0dmJvY3h1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMyMjUxMDYsImV4cCI6MjEwODgwMTEwNn0.vOMkUz5xHmfgO3ymDLZqSwYr7XIBDBetNUNSRp5exOs";
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nk=s=>String(s).normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+const BUILTIN=[{cle:"bible",titre:"Bible",icone:"📖"},{cle:"jesus",titre:"Au temps de Jésus",icone:"🏛️"},{cle:"foi",titre:"Les fondements de la foi",icone:"✝️"},{cle:"mesures",titre:"Mesures, temps et alphabets",icone:"📐"}];
+let RUB=[],ENS=[],BK=[],EDIT=null,tmr;
+async function rpc(n){const {data,error}=await sb.rpc(n);if(error)throw error;return data}
+function status(m,e){const x=$("#st");x.textContent=m;x.className="st"+(e?" e":"");clearTimeout(tmr);if(!e)tmr=setTimeout(()=>{x.textContent=""},4000)}
+const sure=(b,fn)=>{if(b.dataset.s){fn();return}const o=b.textContent;b.dataset.s="1";b.textContent="Confirmer ?";b.classList.add("d");setTimeout(()=>{if(b.isConnected){delete b.dataset.s;b.textContent=o;b.classList.remove("d")}},4000)};
+const allRub=()=>BUILTIN.concat(RUB);
+const rubName=k=>{const r=allRub().find(x=>x.cle===k);return r?r.titre:"(sans rubrique)"};
+const paras=s=>s.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean),lines=s=>s.split("\n").map(x=>x.trim()).filter(Boolean);
+function findBook(x){const k=nk(x).replace(/[^a-z0-9]/g,"");if(!k)return null;let b=BK.find(b=>nk(b.nom_fr).replace(/[^a-z0-9]/g,"")===k||nk(b.nom_en).replace(/[^a-z0-9]/g,"")===k);if(b)return b;if(k.length>=3)b=BK.find(b=>nk(b.nom_fr).replace(/[^a-z0-9]/g,"").startsWith(k)||nk(b.nom_en).replace(/[^a-z0-9]/g,"").startsWith(k));return b||null}
+function parseRefs(s){const out=[],bad=[];String(s||"").split(";").map(r=>r.trim()).filter(Boolean).forEach(r=>{const m=r.match(/^(\d?\s*\p{L}[\p{L}\s’'.-]*?)\s*(\d+)(?:\s*[:.,]\s*(\d+))?/u);const b=m&&findBook(m[1]);if(!b){bad.push(r);return}out.push(["Lire "+r,b.code,+m[2],m[3]?+m[3]:1])});return {out,bad}}
+function readForm(){const c={};const p=paras($("#p1").value),u=lines($("#u1").value),p2=paras($("#p2").value);
+const d=lines($("#d1").value).map(l=>{const i=l.indexOf("|");return i<0?[l,""]:[l.slice(0,i).trim(),l.slice(i+1).trim()]});
+const rf=parseRefs($("#l1").value);if(p.length)c.p=p;if(u.length)c.u=u;if(p2.length)c.p2=p2;if(d.length)c.d=d;if(rf.out.length)c.l=rf.out;return {c,bad:rf.bad}}
+function lessonHtml(t,ic,c){return '<h2>'+esc((ic?ic+" ":"")+t)+'</h2>'+(c.p||[]).map(x=>'<p>'+esc(x)+'</p>').join("")+(c.u?'<ul>'+c.u.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':"")+(c.p2||[]).map(x=>'<p>'+esc(x)+'</p>').join("")+(c.d?'<dl>'+c.d.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join("")+'</dl>':"")+(c.l?'<p class="pn">'+c.l.map(x=>esc(x[0])).join(" · ")+'</p>':"")}
+function rubSelect(sel){$("#rb").innerHTML='<option value="">(sans rubrique)</option>'+allRub().map(r=>'<option value="'+esc(r.cle)+'">'+esc((r.icone?r.icone+" ":"")+r.titre)+'</option>').join("")+'<option value="__new">➕ Nouvelle rubrique…</option>';$("#rb").value=sel||"";$("#nr").hidden=$("#rb").value!=="__new"}
+function draw(){
+const groups={};ENS.forEach(e=>{(groups[e.rubrique||""]=groups[e.rubrique||""]||[]).push(e)});
+const keys=allRub().map(r=>r.cle).concat([""]).filter(k=>groups[k]);
+$("#cnt").textContent="("+ENS.length+")";
+$("#list").innerHTML=keys.map(k=>'<div class="gt">'+esc(rubName(k))+'</div>'+groups[k].map((e,i)=>'<div class="it"><b>'+esc((e.icone?e.icone+" ":"")+e.titre)+'</b><span class="bd '+(e.publie?"g":"o")+'">'+(e.publie?"Publié":"Brouillon")+'</span><div class="bar"><button data-a="ed" data-id="'+e.id+'">Modifier</button>'+(i>0?'<button data-a="up" data-id="'+e.id+'" aria-label="Monter">↑</button>':"")+(i<groups[k].length-1?'<button data-a="dn" data-id="'+e.id+'" aria-label="Descendre">↓</button>':"")+'<button data-a="pub" data-id="'+e.id+'">'+(e.publie?"Masquer":"Publier")+'</button><button data-a="del" data-id="'+e.id+'">Supprimer</button></div></div>').join("")).join("")||'<p class="pn">Aucun enseignement pour le moment. Écris le premier ci-dessus.</p>';
+$("#rubs").innerHTML=RUB.map(r=>'<div class="it"><b>'+esc((r.icone?r.icone+" ":"")+r.titre)+'</b><span class="um"> · '+ENS.filter(e=>e.rubrique===r.cle).length+' enseignement(s)</span><div class="bar"><button data-a="rrn" data-k="'+esc(r.cle)+'">Renommer</button><button data-a="rdel" data-k="'+esc(r.cle)+'">Supprimer</button></div></div>').join("")||'<p class="pn">Tu n’as pas encore créé de rubrique.</p>';
+rubSelect($("#rb")?$("#rb").value:"")}
+async function load(){const [a,b,c]=await Promise.all([sb.from("rubriques_cours").select("cle,titre,icone,ordre").order("ordre"),sb.from("enseignements").select("id,titre,icone,rubrique,contenu,ordre,publie").order("ordre"),sb.from("livres").select("code,nom_fr,nom_en")]);
+if(a.error||b.error){$("#list").innerHTML='<p class="pn">Liste indisponible pour le moment.</p>';return}
+RUB=a.data||[];ENS=(b.data||[]).sort((x,y)=>(x.ordre-y.ordre)||(x.id-y.id));BK=c.data||[];draw()}
+function reset(){EDIT=null;["#ic","#ti","#p1","#u1","#p2","#d1","#l1","#nri","#nrt"].forEach(s=>$(s).value="");$("#pu").checked=true;$("#ft").textContent="Nouvel enseignement";$("#cx").hidden=true;rubSelect("")}
+const slug=s=>nk(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"rubrique";
+async function save(){const ti=$("#ti").value.trim();if(!ti){status("Écris le titre.",1);return}
+const {c,bad}=readForm();if(bad.length){status("Je ne reconnais pas ce verset : « "+bad[0]+" ». Écris par exemple « Jean 3:16 ».",1);return}
+if(!c.p&&!c.u&&!c.p2){status("Écris au moins un paragraphe.",1);return}
+const b=$("#sv");b.disabled=true;let rub=$("#rb").value;
+try{if(rub==="__new"){const nm=$("#nrt").value.trim();if(!nm){status("Écris le nom de la nouvelle rubrique.",1);b.disabled=false;return}
+let cle="u-"+slug(nm);if(allRub().some(r=>r.cle===cle))cle+="-"+Date.now().toString(36).slice(-4);
+const r=await sb.from("rubriques_cours").insert({cle,titre:nm,icone:$("#nri").value.trim(),ordre:RUB.length+1});if(r.error)throw r.error;rub=cle}
+const prev=EDIT?ENS.find(e=>e.id===EDIT):null;
+const ordre=prev&&prev.rubrique===rub?prev.ordre:(Math.max(0,...ENS.filter(e=>e.rubrique===rub).map(e=>e.ordre))+1);
+const row={titre:ti,icone:$("#ic").value.trim(),rubrique:rub,contenu:c,ordre,publie:$("#pu").checked,updated_at:new Date().toISOString()};
+const r=EDIT?await sb.from("enseignements").update(row).eq("id",EDIT):await sb.from("enseignements").insert(row);if(r.error)throw r.error;
+status(EDIT?"Enseignement modifié.":"Enseignement enregistré"+(row.publie?" et publié : les utilisateurs le verront dans le cours.":" comme brouillon."));reset();await load()}
+catch(e){status("L’enregistrement a échoué. Réessaie dans un instant.",1)}
+b.disabled=false}
+function fill(e){EDIT=e.id;const c=e.contenu||{};$("#ic").value=e.icone||"";$("#ti").value=e.titre;$("#p1").value=(c.p||[]).join("\n\n");$("#u1").value=(c.u||[]).join("\n");$("#p2").value=(c.p2||[]).join("\n\n");
+$("#d1").value=(c.d||[]).map(x=>x[0]+" | "+x[1]).join("\n");$("#l1").value=(c.l||[]).map(x=>String(x[0]).replace(/^Lire /,"")).join("; ");$("#pu").checked=!!e.publie;rubSelect(e.rubrique||"");
+$("#ft").textContent="Modifier : "+e.titre;$("#cx").hidden=false;scrollTo(0,0);$("#ti").focus()}
+async function renorm(k,order){for(let i=0;i<order.length;i++){if(order[i].ordre!==i+1){const r=await sb.from("enseignements").update({ordre:i+1}).eq("id",order[i].id);if(r.error)throw r.error}}}
+async function move(id,dir){const e=ENS.find(x=>x.id===id);if(!e)return;const grp=ENS.filter(x=>x.rubrique===e.rubrique);const i=grp.findIndex(x=>x.id===id),j=i+dir;if(j<0||j>=grp.length)return;
+const o=grp.slice();o.splice(i,1);o.splice(j,0,e);try{await renorm(e.rubrique,o);await load()}catch(x){status("Le déplacement a échoué.",1)}}
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+if(b.id==="sv"){save();return}if(b.id==="cx"){reset();return}
+if(b.id==="pv"){const {c,bad}=readForm();if(bad.length){status("Je ne reconnais pas ce verset : « "+bad[0]+" ».",1);return}$("#ovc").innerHTML=lessonHtml($("#ti").value.trim()||"(sans titre)",$("#ic").value.trim(),c);$("#ov").hidden=false;return}
+if(b.id==="ovx"){$("#ov").hidden=true;return}
+const a=b.dataset.a;if(!a)return;const id=+b.dataset.id,en=ENS.find(x=>x.id===id);
+if(a==="ed"&&en)fill(en);
+else if(a==="up")move(id,-1);else if(a==="dn")move(id,1);
+else if(a==="pub"&&en){const r=await sb.from("enseignements").update({publie:!en.publie,updated_at:new Date().toISOString()}).eq("id",id);if(r.error){status("L’action a échoué.",1);return}load()}
+else if(a==="del")sure(b,async()=>{const r=await sb.from("enseignements").delete().eq("id",id);if(r.error){status("La suppression a échoué.",1);return}if(EDIT===id)reset();load()});
+else if(a==="rdel")sure(b,async()=>{const k=b.dataset.k;if(ENS.some(x=>x.rubrique===k)){status("Cette rubrique contient encore des enseignements : déplace-les ou supprime-les d’abord.",1);return}const r=await sb.from("rubriques_cours").delete().eq("cle",k);if(r.error){status("La suppression a échoué.",1);return}load()});
+else if(a==="rrn"){const k=b.dataset.k,r0=RUB.find(x=>x.cle===k);if(!r0)return;const nm=prompt("Nouveau nom de la rubrique :",r0.titre);if(nm&&nm.trim()){const r=await sb.from("rubriques_cours").update({titre:nm.trim()}).eq("cle",k);if(r.error){status("Le changement a échoué.",1);return}load()}}});
+document.addEventListener("change",e=>{if(e.target.id==="rb")$("#nr").hidden=e.target.value!=="__new"});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#ov").hidden)$("#ov").hidden=true});
+function say(h){const m=$("#msg");m.innerHTML=h;m.hidden=false}
+(async()=>{
+const {data:{session}}=await sb.auth.getSession();
+if(!session){say('<h2>Connexion nécessaire</h2><p class="pn">Connectez-vous d’abord dans l’application, puis revenez ici.</p><a class="back" style="color:var(--cl)" href="index.html">Aller à la connexion</a>');return}
+let ok=false;try{ok=await rpc("est_admin")===true}catch(e){}
+if(!ok){say('<h2>Accès réservé</h2><p class="pn">Ce compte n’est pas super admin.</p><a class="back" style="color:var(--cl)" href="index.html">Retour à la Bible</a>');return}
+$("#app").hidden=false;rubSelect("");load()})();
+</script>
+</body>
+</html>
