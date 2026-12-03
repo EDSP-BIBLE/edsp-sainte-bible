@@ -1,7 +1,7 @@
 /* EDSP-Sainte Bible : barre d'onglets en bas (5 entrées) + menu « Plus » */
 (function(){
-var FR={lire:"Lire",contenu:"Contenu",cours:"Cours",sermon:"Sermon",plus:"Plus",notes:"Mes notes et surlignages",taille:"Taille du texte",theme:"Changer le thème",lang:"English",out:"Se déconnecter",news:"Nouveautés",admin:"Espace super admin",close:"Fermer",priere:"Sujets de prière",plan:"Plans de lecture",dict:"Dictionnaire biblique",gloss:"Glossaire (modifier)",contact:"Contacter l’équipe",msgs:"Messages reçus",ver:"Version",upd:"Une nouvelle version est disponible.",refresh:"Actualiser",offl:"Utiliser hors ligne",off_msg:"Vous êtes hors ligne. Le cours, les plans de lecture et la Bible téléchargée restent disponibles.",o_intro:"Téléchargez la Bible pour la lire sans internet. Chaque version pèse environ 4 Mo. Les chapitres que vous lisez sont aussi gardés automatiquement. Le cours et les plans de lecture fonctionnent hors ligne une fois l’application ouverte avec internet.",o_dl:"Télécharger",o_up:"Mettre à jour",o_rm:"Supprimer",o_conf:"Confirmer ?",o_none:"Non téléchargée (environ 4 Mo)",o_done:"Téléchargée le {d} · {n} versets",o_run:"Téléchargement…",o_fail:"Le téléchargement a échoué. Réessayez avec une meilleure connexion.",o_net:"Une connexion à internet est nécessaire pour télécharger.",o_ok:"Bible téléchargée : elle est disponible hors ligne.",u_run:"Mise à jour en cours…",u_sub:"L’application redémarre dans quelques secondes. Ne la fermez pas.",u_wait:"Mise à jour prête : elle s’installera dès que vous aurez fini d’écrire.",u_done:"L’application est à jour.",jes:"Paroles de Jésus",j_rouge:"Rouge foncé",j_bordeaux:"Bordeaux",j_bleu:"Bleu nuit",j_off:"Désactivé",pal:"Couleurs",p_logo:"Logo",p_ocean:"Océan",p_aurore:"Aurore",p_foret:"Forêt",p_classic:"Classique"};
-var EN={lire:"Read",contenu:"Contents",cours:"Course",sermon:"Sermon",plus:"More",notes:"My notes and highlights",taille:"Text size",theme:"Switch theme",lang:"Français",out:"Log out",news:"What’s new",admin:"Super admin area",close:"Close",priere:"Prayer requests",plan:"Reading plans",dict:"Bible dictionary",gloss:"Dictionary editor",contact:"Contact the team",msgs:"Messages received",ver:"Version",upd:"A new version is available.",refresh:"Refresh",offl:"Use offline",off_msg:"You are offline. The course, reading plans and the downloaded Bible are still available.",o_intro:"Download the Bible to read it without internet. Each version takes about 4 MB. The chapters you read are also kept automatically. The course and reading plans work offline once the app has been opened with internet.",o_dl:"Download",o_up:"Update",o_rm:"Delete",o_conf:"Confirm?",o_none:"Not downloaded (about 4 MB)",o_done:"Downloaded on {d} · {n} verses",o_run:"Downloading…",o_fail:"The download failed. Please try again with a better connection.",o_net:"An internet connection is needed to download.",o_ok:"Bible downloaded: it is available offline.",u_run:"Updating…",u_sub:"The app will restart in a few seconds. Please do not close it.",u_wait:"Update ready: it will install as soon as you stop typing.",u_done:"The app is up to date.",jes:"Words of Jesus",j_rouge:"Dark red",j_bordeaux:"Burgundy",j_bleu:"Navy",j_off:"Off",pal:"Colours",p_logo:"Logo",p_ocean:"Ocean",p_aurore:"Dawn",p_foret:"Forest",p_classic:"Classic"};
+var FR={lire:"Lire",contenu:"Contenu",cours:"Cours",sermon:"Sermon",plus:"Plus",notes:"Mes notes et surlignages",taille:"Taille du texte",theme:"Changer le thème",lang:"English",out:"Se déconnecter",news:"Nouveautés",admin:"Espace super admin",close:"Fermer",priere:"Sujets de prière",plan:"Plans de lecture",ens:"Enseignements (écrire)",dict:"Dictionnaire biblique",gloss:"Glossaire (modifier)",contact:"Contacter l’équipe",msgs:"Messages reçus",ver:"Version",upd:"Une nouvelle version est disponible.",refresh:"Actualiser",offl:"Utiliser hors ligne",off_msg:"Vous êtes hors ligne. Le cours, les plans de lecture et la Bible téléchargée restent disponibles.",o_intro:"Téléchargez la Bible pour la lire sans internet. Chaque version pèse environ 4 Mo. Les chapitres que vous lisez sont aussi gardés automatiquement. Le cours et les plans de lecture fonctionnent hors ligne une fois l’application ouverte avec internet.",o_dl:"Télécharger",o_up:"Mettre à jour",o_rm:"Supprimer",o_conf:"Confirmer ?",o_none:"Non téléchargée (environ 4 Mo)",o_done:"Téléchargée le {d} · {n} versets",o_run:"Téléchargement…",o_fail:"Le téléchargement a échoué. Réessayez avec une meilleure connexion.",o_net:"Une connexion à internet est nécessaire pour télécharger.",o_ok:"Bible téléchargée : elle est disponible hors ligne.",u_run:"Mise à jour en cours…",u_sub:"L’application redémarre dans quelques secondes. Ne la fermez pas.",u_wait:"Mise à jour prête : elle s’installera dès que vous aurez fini d’écrire.",u_done:"L’application est à jour.",jes:"Paroles de Jésus",j_rouge:"Rouge foncé",j_bordeaux:"Bordeaux",j_bleu:"Bleu nuit",j_off:"Désactivé",pal:"Couleurs",p_logo:"Logo",p_ocean:"Océan",p_aurore:"Aurore",p_foret:"Forêt",p_classic:"Classique"};
+var EN={lire:"Read",contenu:"Contents",cours:"Course",sermon:"Sermon",plus:"More",notes:"My notes and highlights",taille:"Text size",theme:"Switch theme",lang:"Français",out:"Log out",news:"What’s new",admin:"Super admin area",close:"Close",priere:"Prayer requests",plan:"Reading plans",ens:"Teachings (write)",dict:"Bible dictionary",gloss:"Dictionary editor",contact:"Contact the team",msgs:"Messages received",ver:"Version",upd:"A new version is available.",refresh:"Refresh",offl:"Use offline",off_msg:"You are offline. The course, reading plans and the downloaded Bible are still available.",o_intro:"Download the Bible to read it without internet. Each version takes about 4 MB. The chapters you read are also kept automatically. The course and reading plans work offline once the app has been opened with internet.",o_dl:"Download",o_up:"Update",o_rm:"Delete",o_conf:"Confirm?",o_none:"Not downloaded (about 4 MB)",o_done:"Downloaded on {d} · {n} verses",o_run:"Downloading…",o_fail:"The download failed. Please try again with a better connection.",o_net:"An internet connection is needed to download.",o_ok:"Bible downloaded: it is available offline.",u_run:"Updating…",u_sub:"The app will restart in a few seconds. Please do not close it.",u_wait:"Update ready: it will install as soon as you stop typing.",u_done:"The app is up to date.",jes:"Words of Jesus",j_rouge:"Dark red",j_bordeaux:"Burgundy",j_bleu:"Navy",j_off:"Off",pal:"Colours",p_logo:"Logo",p_ocean:"Ocean",p_aurore:"Dawn",p_foret:"Forest",p_classic:"Classic"};
 function svg(p){return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
 var IC={
 lire:'<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/>',
@@ -122,6 +122,7 @@ else if(a==="plan")goFrom("plan.html");
 else if(a==="dict")goFrom("dictionnaire.html");
 else if(a==="off")openOffline();
 else if(a==="gloss")goFrom("admin-glossaire.html");
+else if(a==="ens")goFrom("admin-enseignements.html");
 else if(a==="contact")goFrom("contact.html");
 else if(a==="amsg")goFrom("admin-messages.html");
 else if(a==="th")click("#th");
@@ -141,7 +142,7 @@ function fillExtras(){
 var box=sheet.querySelector("#nx");if(!box)return;
 var L=T(),n=unread(),h="";
 if(EX.ann.length)h+='<button type="button" class="r" data-a="news">'+L.news+(n?'<span class="nb">'+n+'</span>':'')+'</button>';
-if(EX.admin){var an=(EX.nu||0)+(EX.pray||0);h+='<button type="button" class="r" data-a="admin"><span>'+L.admin+(an?'<small class="ns">'+esc2(adminLine(true))+'</small>':'')+'</span>'+(an?'<span class="nb">'+an+'</span>':'')+'</button><button type="button" class="r" data-a="amsg"><span>'+L.msgs+'</span>'+(EX.msg?'<span class="nb">'+EX.msg+'</span>':'')+'</button><button type="button" class="r" data-a="gloss">'+L.gloss+'</button>'}
+if(EX.admin){var an=(EX.nu||0)+(EX.pray||0);h+='<button type="button" class="r" data-a="admin"><span>'+L.admin+(an?'<small class="ns">'+esc2(adminLine(true))+'</small>':'')+'</span>'+(an?'<span class="nb">'+an+'</span>':'')+'</button><button type="button" class="r" data-a="amsg"><span>'+L.msgs+'</span>'+(EX.msg?'<span class="nb">'+EX.msg+'</span>':'')+'</button><button type="button" class="r" data-a="gloss">'+L.gloss+'</button><button type="button" class="r" data-a="ens">'+L.ens+'</button>'}
 if(h)h+='<hr>';
 box.innerHTML=h;
 var vf=sheet.querySelector("#nv");if(vf)vf.textContent=EX.ver?L.ver+" "+EX.ver.version+" · "+new Date(EX.ver.updated_at).toLocaleDateString(document.documentElement.lang==="en"?"en-GB":"fr-FR",{day:"numeric",month:"short",year:"numeric"}):"";
@@ -171,12 +172,12 @@ return ch}
 function initExtras(){
 if(typeof sb==="undefined"||!sb||!sb.auth||typeof sb.auth.getSession!=="function")return;
 sb.auth.getSession().then(function(r){var ses=r&&r.data&&r.data.session;
-if(!ses){EX={admin:false,ann:[],ver:null};exKey="";fillExtras();if(navigator.onLine===false&&!applied&&window.edspOff)edspOff.kvGet("contenus").then(function(rows){if(rows&&!applied){applied=true;if(applyContent(rows)&&typeof render==="function"){try{render()}catch(e){}}}});return}
+if(!ses){EX={admin:false,ann:[],ver:null};exKey="";fillExtras();if(navigator.onLine===false&&window.edspOff)Promise.all([edspOff.kvGet("ens"),edspOff.kvGet("rub")]).then(function(z){if(z[0])applyEns(z[0],z[1]||[])});if(navigator.onLine===false&&!applied&&window.edspOff)edspOff.kvGet("contenus").then(function(rows){if(rows&&!applied){applied=true;if(applyContent(rows)&&typeof render==="function"){try{render()}catch(e){}}}});return}
 if(exKey===ses.user.id)return;exKey=ses.user.id;
 Promise.all([sb.rpc("est_admin"),sb.from("annonces").select("id,titre,contenu,created_at").eq("publie",true).order("created_at",{ascending:false}).limit(20),sb.from("contenus").select("cle,donnees"),sb.from("app_info").select("version,updated_at").eq("id",1).limit(1)]).then(function(a){
 EX.admin=!!(a[0]&&a[0].data===true);EX.ann=(a[1]&&a[1].data)||[];EX.ver=(a[3]&&a[3].data&&a[3].data[0])||null;
 var changed=false;if(a[2]&&a[2].data&&a[2].data.length&&window.edspOff)edspOff.kvSet("contenus",a[2].data);if(!applied){applied=true;changed=applyContent((a[2]&&a[2].data)||[])}
-fillExtras();adminCounts();
+fillExtras();adminCounts();loadEns();
 if(changed&&typeof render==="function"){try{render()}catch(e){}}
 if(unread()>0&&!autoShown){autoShown=true;setTimeout(showNews,600)}
 }).catch(function(){})
@@ -257,6 +258,19 @@ function offBanner(){var off=navigator.onLine===false,ex=document.querySelector(
 if(off&&!ex){var L=T(),d=document.createElement("div");d.className="nupd off";d.setAttribute("role","status");d.innerHTML='<span></span><button type="button" class="x" aria-label="'+L.close+'">✕</button>';d.querySelector("span").textContent=L.off_msg;d.querySelector(".x").onclick=function(){d.remove()};document.body.appendChild(d)}
 else if(!off&&ex)ex.remove()}
 window.addEventListener("offline",offBanner);window.addEventListener("online",function(){offBanner();try{checkCode()}catch(e){}});offBanner();
+/* ---- Enseignements écrits par l'admin : ils s'ajoutent au cours, dans la rubrique choisie ---- */
+var lastEns=0;
+function applyEns(rows,rubs){if(typeof COURS==="undefined"||typeof CGR==="undefined"||!rows)return false;
+for(var i=COURS.length-1;i>=0;i--)if(COURS[i]._ens)COURS.splice(i,1);
+var rank={};(rubs||[]).forEach(function(r,k){CGR[r.cle]={t:r.titre,ic:r.icone||"📚"};rank[r.cle]=k+1});
+rows.slice().sort(function(a,b){return ((rank[a.rubrique]||0)-(rank[b.rubrique]||0))||(a.ordre-b.ordre)||(a.id-b.id)}).forEach(function(e){var c=e.contenu||{},x={t:e.titre,ic:e.icone||"",_ens:1,_id:e.id};
+["p","u","p2","d","l"].forEach(function(k){if(Array.isArray(c[k])&&c[k].length)x[k]=c[k]});if(e.rubrique&&CGR[e.rubrique])x.g=e.rubrique;COURS.push(x)});
+if(typeof S!=="undefined"){if(S.lesson!==null&&S.lesson>=COURS.length)S.lesson=null;if(S.cr&&typeof render==="function"){try{render()}catch(e){}}}
+return true}
+function loadEns(){if(typeof sb==="undefined"||!sb||!exKey)return;lastEns=Date.now();
+Promise.all([sb.from("enseignements").select("id,titre,icone,rubrique,contenu,ordre").eq("publie",true).order("ordre"),sb.from("rubriques_cours").select("cle,titre,icone,ordre").order("ordre")]).then(function(r){
+var rows=r[0]&&r[0].data,rubs=(r[1]&&r[1].data)||[];if(!rows)return;
+if(window.edspOff){edspOff.kvSet("ens",rows);edspOff.kvSet("rub",rubs)}applyEns(rows,rubs)}).catch(function(){})}
 function showUpdate(v){
 if($(".nupd"))return;
 var L=T(),d=document.createElement("div");d.className="nupd";d.setAttribute("role","status");
@@ -272,7 +286,7 @@ var v=r&&r.data&&r.data[0];if(!v||!EX.ver)return;
 if(v.version!==EX.ver.version){EX.ver=v;fillExtras();autoUpdate(v.version)}
 }).catch(function(){})
 }
-document.addEventListener("visibilitychange",function(){if(!document.hidden){checkVersion();checkCode();adminCounts()}});
+document.addEventListener("visibilitychange",function(){if(!document.hidden){checkVersion();checkCode();adminCounts();if(Date.now()-lastEns>120000)loadEns()}});
 setInterval(function(){checkVersion();checkCode();adminCounts()},120000);
 setTimeout(checkCode,20000);
 
