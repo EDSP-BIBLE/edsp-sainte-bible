@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-<script>try{var p=localStorage.getItem("edsp_palette");if(p&&p!=="logo")document.documentElement.setAttribute("data-palette",p);var j=localStorage.getItem("edsp_jesus");if(j)document.documentElement.setAttribute("data-jesus",j)}catch(e){}</script>
+<script>try{var p=localStorage.getItem("edsp_palette");if(p&&p!=="logo")document.documentElement.setAttribute("data-palette",p);var j=localStorage.getItem("edsp_jesus");if(j)document.documentElement.setAttribute("data-jesus",j);var dd=localStorage.getItem("edsp_dict");if(dd)document.documentElement.setAttribute("data-dict",dd)}catch(e){}</script>
 <style>
 /* Palettes : Logo (par défaut), Océan, Aurore, Forêt, Classique. Choix dans Plus > Couleurs */
 :root{--page:linear-gradient(160deg,#1E3AE0 0%,#5B21B6 55%,#A0148C 100%);--pagel:linear-gradient(160deg,#2F48DD 0%,#6A2BCB 55%,#AE1D98 100%);--fg:#FFF8DA;--mut:#F7EEFF;--gold:#FFE680;--line:rgba(255,221,85,.45);--card:#FFF3C4;--ink:#1A0840;--btn:#FFC81E;--on:#1A0840;--err:#FFD6D6;--bar:rgba(30,12,90,.92);--barl:rgba(60,25,150,.92);--sheet:rgba(34,12,100,.98);--cardbg:linear-gradient(145deg,#FFF8DA,#FFE9A8);--cfg:#1A0840;--cmut:#3B2A6E;--cgold:#5B21B6;--cline:rgba(26,8,64,.28);--ccard:#FFFBEA;--cbtn:#4B1AA8;--con:#FFF8DA;--cerr:#A30F2D;--cborder:#FFC81E;--deep:#3B1389;--deept:#FFF8DA;--splash:linear-gradient(160deg,#1E3AE0 0%,#5B21B6 55%,#A0148C 100%);--htmlbg:#5B21B6}
@@ -142,7 +142,10 @@ details.intro .les ul{margin:.4rem 0 .9rem;padding-left:1.2rem}
 details.intro .les li{margin:.5rem 0}
 details.intro .les .fine{font-size:.88rem}
 .cpr{display:flex;flex-wrap:wrap;gap:.1rem 1rem;align-items:center;margin:.1rem 0 .3rem}.cpr .lnk{margin:0}.cpr span{font-size:.85rem;opacity:.9}
-.vt .w{border-bottom:1px dotted var(--cgold);cursor:pointer;border-radius:2px}.vt .w:hover,.vt .w:focus-visible{background:rgba(0,0,0,.09)}
+.vt .w,.vt .dw{cursor:pointer;border-radius:2px}
+.vt .dw{border-bottom:1.5px dotted var(--cgold)}
+:root[data-dict="bg"] .vt .dw{border-bottom:0;background:rgba(91,33,182,.13);padding:0 .12em}
+:root[data-dict="off"] .vt .dw{border-bottom:0;background:none}.vt .w:hover,.vt .w:focus-visible{background:rgba(0,0,0,.09)}
 .nmc .wd{font-size:1.08rem;line-height:1.6;margin:.3rem 0 .6rem}.nmc h3{font:600 1.1rem Newsreader,Georgia,serif;margin:.2rem 0}.nmc .acts{margin:.6rem 0 0}
 a.go{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .tile.grp{border-width:2px}.tile .tc{font-size:.8rem;color:var(--cmut)}
@@ -265,7 +268,7 @@ const gIdx=g=>COURS.map((x,i)=>i).filter(i=>(COURS[i].g||"")===(g||""));
 const nk=s=>String(s).normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
 async function loadGl(){if(S.gl)return S.gl;try{let data=null;try{const r=await sb.from("glossaire").select("mot,variantes,definition,refs");if(r.error)throw r.error;data=r.data}catch(e){if(window.edspOff)data=await edspOff.kvGet("gl");if(!data)throw e}const m={};(data||[]).forEach(e=>{[e.mot].concat(String(e.variantes||"").split(/[,;]/)).forEach(w=>{w=nk(w.trim());if(w&&!m[w])m[w]=e})});S.gl=m}catch(e){S.gl={}}return S.gl}
 const findGl=(m,w)=>{const k=nk(w);return m[k]||m[k.replace(/[sx]$/,"")]||m[k+"s"]||null};
-async function openWord(w){document.querySelectorAll(".nmodal.wm").forEach(x=>x.remove());const en=S.lang==="en",low=w.toLowerCase();
+async function openWord(w,vn){document.querySelectorAll(".nmodal.wm").forEach(x=>x.remove());const en=S.lang==="en",low=w.toLowerCase();
 const m=document.createElement("div");m.className="nmodal wm";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label",w);
 m.innerHTML='<div class="nmc"><h2></h2><div class="wb"><p class="fine"></p></div><div class="acts"></div><button type="button" class="nmx"></button></div>';
 m.querySelector("h2").textContent=w;m.querySelector(".wb .fine").textContent=en?"Loading…":"Chargement…";m.querySelector(".nmx").textContent=en?"Close":"Fermer";
@@ -277,15 +280,25 @@ const P=(txt,cls)=>{const p=document.createElement("p");if(cls)p.className=cls;p
 if(g){const h3=document.createElement("h3");h3.textContent=g.mot;wb.appendChild(h3);P(g.definition,"wd");if(g.refs)P((en?"To read: ":"À lire : ")+g.refs,"fine")}
 else P(en?"This word is not in the Bible dictionary yet.":"Ce mot n’est pas encore dans le dictionnaire biblique.","wd");
 const b1=document.createElement("button");b1.type="button";b1.className="go sm";b1.textContent=en?"Verses with this word":"Versets avec ce mot";b1.onclick=()=>{close();S.sel=null;doSearch(low)};ac.appendChild(b1);
+if(vn&&vn!==S.sel){const b3=document.createElement("button");b3.type="button";b3.className="go sm";b3.textContent=en?"Select this verse":"Sélectionner ce verset";b3.onclick=()=>{close();S.sel=vn;render()};ac.appendChild(b3)}
 const a=document.createElement("a");a.className="go sm";
 if(g){a.href="dictionnaire.html#"+encodeURIComponent(nk(g.mot));a.textContent=en?"Open the dictionary":"Ouvrir le dictionnaire"}
 else{a.target="_blank";a.rel="noopener";a.href="https://"+(en?"en":"fr")+".wiktionary.org/wiki/"+encodeURIComponent(low);a.textContent=en?"Look it up on Wiktionary":"Chercher dans le Wiktionnaire"}
 ac.appendChild(a)}
+const DSKIP=new Set(["fois","reste","restes","choisi","lettre","lettres","vrai","vraie","vrais"]);
+const isDict=w=>{if(!S.gl||DSKIP.has(nk(w)))return false;return !!findGl(S.gl,w)};
+function markDict(root){if(!S.gl||S.multi||document.documentElement.getAttribute("data-dict")==="off")return;
+root.querySelectorAll(".vt .hx").forEach(box=>{if(box.dataset.dm||box.dataset.w)return;box.dataset.dm="1";const vn=+box.closest(".vt").dataset.n;
+const tw=document.createTreeWalker(box,NodeFilter.SHOW_TEXT),nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+nodes.forEach(nd=>{const s=nd.nodeValue;if(!/\p{L}/u.test(s))return;const f=document.createDocumentFragment();let last=0,any=false;
+s.replace(/\p{L}+(?:-\p{L}+)*/gu,(w,i)=>{if(w.length<3||!isDict(w))return w;any=true;if(i>last)f.appendChild(document.createTextNode(s.slice(last,i)));const sp=document.createElement("span");sp.className="dw";sp.textContent=w;sp.tabIndex=0;sp.setAttribute("role","button");
+sp.onclick=e=>{e.stopPropagation();openWord(w,vn)};sp.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();openWord(w,vn)}};f.appendChild(sp);last=i+w.length;return w});
+if(!any)return;if(last<s.length)f.appendChild(document.createTextNode(s.slice(last)));nd.parentNode.replaceChild(f,nd)})})}
 function wordify(root){if(S.sel==null)return;const box=root.querySelector('.vt[data-n="'+S.sel+'"] .hx');if(!box||box.dataset.w)return;box.dataset.w="1";
 const tw=document.createTreeWalker(box,NodeFilter.SHOW_TEXT),nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
 nodes.forEach(nd=>{const s=nd.nodeValue;if(!/\p{L}/u.test(s))return;const f=document.createDocumentFragment();let last=0;
-s.replace(/\p{L}+(?:-\p{L}+)*/gu,(w,i)=>{if(w.length<3)return w;if(i>last)f.appendChild(document.createTextNode(s.slice(last,i)));const sp=document.createElement("span");sp.className="w";sp.textContent=w;sp.tabIndex=0;sp.setAttribute("role","button");
-sp.onclick=e=>{e.stopPropagation();openWord(w)};sp.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();openWord(w)}};f.appendChild(sp);last=i+w.length;return w});
+s.replace(/\p{L}+(?:-\p{L}+)*/gu,(w,i)=>{if(w.length<3)return w;if(i>last)f.appendChild(document.createTextNode(s.slice(last,i)));const sp=document.createElement("span");sp.className="w"+(isDict(w)&&document.documentElement.getAttribute("data-dict")!=="off"?" dw":"");sp.textContent=w;sp.tabIndex=0;sp.setAttribute("role","button");
+sp.onclick=e=>{e.stopPropagation();openWord(w,S.sel)};sp.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();openWord(w,S.sel)}};f.appendChild(sp);last=i+w.length;return w});
 if(last===0)return;if(last<s.length)f.appendChild(document.createTextNode(s.slice(last)));nd.parentNode.replaceChild(f,nd)})}
 const verseRef=r=>{const [b,c,v]=r.split("."),k=(S.books||[]).find(z=>z.code===b)||{};return ((S.lang==="fr"?k.nom_fr:k.nom_en)||b)+" "+c+":"+v};
 const verseText=r=>{const v=+r.split(".")[2],x=(S.verses||[]).find(z=>z.verset===v);if(!x)return "";const q=S.lang==="en"?["“","”"]:["« "," »"];return q[0]+x.texte+q[1]+" — "+verseRef(r)+" ("+S.ver+")"};
@@ -390,7 +403,8 @@ on("#tc",()=>{S.toc=!S.toc;S.cr=false;S.tocCh=null;S.nv=false;render();scrollTo(
 a.querySelectorAll(".vt").forEach(e=>{const tog=()=>{const n=+e.dataset.n;if(S.multi){const k=S.msel.indexOf(n);if(k>=0)S.msel.splice(k,1);else S.msel.push(n);render();return}S.sel=S.sel===n?null:n;render()};e.onclick=tog;e.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();tog()}}});
 a.querySelectorAll(".sq").forEach(b=>b.onclick=()=>setHl(b.dataset.r,+b.dataset.c));
 const doCopy=async(x,id)=>{const m=$(id);if(!x)return;const ok=await copyTxt(x);if(m)m.textContent=ok?t("copied"):t("fail")},doShare=async(x,id)=>{const m=$(id);if(!x)return;const r=await shareTxt(x);if(m)m.textContent=r==="copied"?t("copied"):r==="fail"?t("fail"):""};
-on("#vcp",()=>doCopy(verseText($("#vcp").dataset.r),"#cm"));on("#vsh",()=>doShare(verseText($("#vsh").dataset.r),"#cm"));wordify(a);on("#ccp",()=>doCopy(chapText(),"#cm2"));on("#csh",()=>doShare(chapText(),"#cm2"));
+on("#vcp",()=>doCopy(verseText($("#vcp").dataset.r),"#cm"));on("#vsh",()=>doShare(verseText($("#vsh").dataset.r),"#cm"));wordify(a);markDict(a);if(!S.gl&&!S.glReq&&S.verses&&S.verses.length){S.glReq=1;loadGl().then(()=>{if(Object.keys(S.gl||{}).length)render()}).catch(()=>{})}
+on("#ccp",()=>doCopy(chapText(),"#cm2"));on("#csh",()=>doShare(chapText(),"#cm2"));
 on("#vms",()=>{S.multi=true;S.msel=[+$("#vms").dataset.r.split(".")[2]];S.sel=null;render()});on("#cms",()=>{S.multi=true;S.msel=[];S.sel=null;render()});
 {const old=a.querySelector(".msb");if(old)old.remove();const show=S.multi&&!S.cr&&!S.toc&&!S.nv&&!S.res&&S.verses;document.body.classList.toggle("hasmulti",!!show);
 if(show){const en=S.lang==="en",n=S.msel.length,d=document.createElement("div");d.className="msb";
